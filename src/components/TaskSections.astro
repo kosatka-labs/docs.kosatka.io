@@ -24,7 +24,7 @@ const sections = await Promise.all(
 
 {
   sections.map((section) => (
-    <section class="task-section">
+    <section class="task-section" aria-labelledby={section.slug}>
       <h2 id={section.slug}>{section.title}</h2>
       <p>{section.description}</p>
       <figure class="shot">

@@ -1,0 +1,10 @@
+/* Страница задачи продаж: секции лентой. */
+.task-section {
+  margin-top: 3rem;
+}
+.task-section .shot {
+  margin-block: 1.25rem 0.75rem;
+}
+.task-section__links {
+  margin-top: 0;
+}

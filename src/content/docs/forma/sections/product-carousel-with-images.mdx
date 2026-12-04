@@ -3,6 +3,7 @@ title: "Карусель товаров со сменой изображений
 description: "Секция нужна, чтобы показать до трёх товаров вместе с большим фото: например, новинки из раздела «Тинты и стики». В секцию загружается до трёх фото: когда покупатель листает товары, фото сменяется."
 linkImage: ../../../../assets/product-carousel-with-images/desktop.png
 linkImageAlt: "Секция «Карусель товаров со сменой изображений» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/product-carousel-with-images"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/product-carousel-with-images/phone.png'
   <figcaption>Карусель товаров с баннерами на телефоне. Фото стоит над товарами во всю ширину, подзаголовок «Стинки и тинты» — под заголовком. Под фото первый товар, у правого края виден следующий. На фото остался счётчик «01 / 03», а стрелок нет: товары листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/product-carousel-with-images" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

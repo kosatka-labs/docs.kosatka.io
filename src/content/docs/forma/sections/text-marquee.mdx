@@ -3,6 +3,7 @@ title: "Бегущая строка"
 description: "Секция нужна для короткого объявления, которое бежит по экрану: например, «Бесплатная доставка» или «Скидки -70%»."
 linkImage: ../../../../assets/text-marquee/desktop.png
 linkImageAlt: "Секция «Бегущая строка» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/text-marquee"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/text-marquee/phone.png'
   <figcaption>Те же три варианта на телефоне. Полосы такой же высоты, как на компьютере, а буквы немного мельче.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/text-marquee" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

@@ -3,6 +3,7 @@ title: "Карусель товаров"
 description: "Секция нужна для подборки товаров из коллекции или другого источника: в карусель помещается от 4 до 12 товаров, по умолчанию 8."
 linkImage: ../../../../assets/product-carousel/desktop.png
 linkImageAlt: "Секция «Карусель товаров» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/product-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/product-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок стоит над товарами, стрелок нет: товары листают пальцем. Видно один товар и край следующего, цена стоит под названием.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/product-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

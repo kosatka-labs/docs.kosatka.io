@@ -2,6 +2,8 @@
 // текст и картинка для ссылок, навигационная цепочка.
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 import { getImage } from 'astro:assets'
+import { getEntry } from 'astro:content'
+import { sectionId, taskOfPage } from './data/forma-tasks.mjs'
 
 const PLATFORM = 'Яндекс КИТ'
 const BRAND = '«Косатка»'
@@ -70,8 +72,23 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const ogType = meta('og:type')
   if (ogType?.attrs && id === '') ogType.attrs.content = 'website'
 
+  // Страница задачи продаж: секции в ней ставит компонент TaskSections, поэтому Starlight не видит их заголовков.
+  // Оглавление справа дописываем здесь, по тому же списку секций. У страницы-заглушки ленты секций нет.
+  const task = entry.body?.includes('<TaskSections') ? taskOfPage(id) : undefined
+  const taskSections = task
+    ? await Promise.all(task.sections.map(async (slug) => ({ slug, entry: await getEntry('docs', sectionId(slug)) })))
+    : []
+  const { toc } = context.locals.starlightRoute
+  if (toc) {
+    for (const { slug, entry: section } of taskSections) {
+      if (section) toc.items.push({ depth: 2, slug, text: section.data.title, children: [] })
+    }
+  }
+
   // Картинка для ссылок: снимок из поля `linkImage` страницы, целиком и без полей.
-  const { linkImage, linkImageAlt } = entry.data
+  // У страницы задачи продаж своего снимка нет: берём снимок её первой секции.
+  const linkImage = entry.data.linkImage ?? taskSections[0]?.entry?.data.linkImage
+  const linkImageAlt = entry.data.linkImage ? entry.data.linkImageAlt : taskSections[0]?.entry?.data.linkImageAlt
   if (linkImage && context.site) {
     const image = await getImage({ src: linkImage, width: LINK_IMAGE_WIDTH, format: 'jpg' })
     const url = new URL(image.src, context.site).href

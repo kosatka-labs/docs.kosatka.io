@@ -3,6 +3,7 @@ title: "Форма подписки с изображением"
 description: "Секция нужна, чтобы собирать адреса почты для рассылки: в демо-магазине — подписка на специальные предложения."
 linkImage: ../../../../assets/newsletter-form-with-image/desktop.png
 linkImageAlt: "Секция «Форма подписки с изображением» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/newsletter-form-with-image"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/newsletter-form-with-image/phone.png'
   <figcaption>Тот же вариант на телефоне. Заголовок, описание, поле для почты, кнопка во всю ширину и текст у галочки стоят друг под другом, под ними — фото. Фото для телефона не загрузили, поэтому здесь то же фото, что на компьютере. Значок стоит у правого края фото и уходит за край экрана.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/newsletter-form-with-image" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

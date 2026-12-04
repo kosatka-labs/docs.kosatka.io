@@ -3,6 +3,7 @@ title: "Карусель статей"
 description: "Секция нужна, чтобы показать статьи блога магазина: например, о том, как сделать естественный макияж."
 linkImage: ../../../../assets/article-carousel/desktop.png
 linkImageAlt: "Секция «Карусель статей» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/article-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/article-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Кнопка стоит под заголовком, над статьями. Видна одна статья и часть следующей; стрелок нет, статьи листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/article-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

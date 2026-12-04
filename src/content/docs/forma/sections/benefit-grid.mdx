@@ -3,6 +3,7 @@ title: "Преимущества"
 description: "Секция нужна для коротких карточек о преимуществах товара, например «Легко наносить» и «Веганские формулы», или магазина — «Быстро доставляем» и «Возврат товара»."
 linkImage: ../../../../assets/benefit-grid/desktop-numbers.png
 linkImageAlt: "Секция «Преимущества» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/benefits"
 ---
 
 import { Image } from 'astro:assets'
@@ -38,7 +39,7 @@ import phoneIcons from '../../../../assets/benefit-grid/phone-icons.png'
   <figcaption>Сервисные преимущества на телефоне. Карточки стоят одна под другой, и в каждой сверху вниз идут иконка, заголовок, описание и кнопка.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/benefits" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

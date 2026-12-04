@@ -3,6 +3,7 @@ title: "Вопросы и ответы с дополнительным блок�
 description: "Секция нужна для ответов на частые вопросы: например, о возврате, оплате и сроках доставки. Кроме списка вопросов, в секции есть дополнительный блок — фото или, если фото нет, подзаголовок с текстом."
 linkImage: ../../../../assets/faq-with-content/desktop.png
 linkImageAlt: "Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/faq-with-content"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/faq-with-content/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок, фото и вопросы стоят друг под другом. В настройку «Фото для телефона (1:1, 1200 × 1200 px)» ничего не загрузили, поэтому на телефоне то же фото, что на компьютере.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/faq-with-content" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

@@ -3,6 +3,7 @@ title: "Карусель отзывов в две колонки"
 description: "Секция показывает отзывы покупателей каруселью: на компьютере по два рядом, на телефоне по одному. В отзыве — оценка от 1 до 5, текст, имя автора с подписью и, если загружено, фото."
 linkImage: ../../../../assets/testimonial-pair-carousel/desktop.png
 linkImageAlt: "Секция «Карусель отзывов в две колонки» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/testimonial-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -15,6 +16,8 @@ import phone from '../../../../assets/testimonial-pair-carousel/phone.png'
 Секция для магазина на Яндекс&nbsp;КИТ · В&nbsp;шаблоне с&nbsp;версии&nbsp;1.0.0
 
 ## Какие задачи решает
+
+[Показать опыт покупателей](/forma/tasks/testimonials/)
 
 Секция показывает отзывы покупателей каруселью: на компьютере по два рядом, на телефоне по одному. В отзыве — оценка от 1 до 5, текст, имя автора с подписью и, если загружено, фото. Вводного блока, как в «Карусели отзывов», нет. Ссылок в секции нет.
 
@@ -30,7 +33,7 @@ import phone from '../../../../assets/testimonial-pair-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Отзывы стоят по одному, у правого края виден следующий. Стрелок нет: отзывы листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/testimonial-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 
@@ -50,3 +53,7 @@ import phone from '../../../../assets/testimonial-pair-carousel/phone.png'
 ## Где стоит в демо-магазине
 
 [Главная страница](https://forma.themes.kosatka.agency/)
+
+## Другие секции для тех же задач
+
+- Показать опыт покупателей: [Карусель отзывов](/forma/sections/testimonial-carousel/)

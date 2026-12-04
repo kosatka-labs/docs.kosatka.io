@@ -3,6 +3,7 @@ title: "Бегущая лента изображений"
 description: "Секция показывает ленту изображений одной высоты, которая непрерывно движется по экрану; изображения сохраняют свои пропорции."
 linkImage: ../../../../assets/image-marquee/desktop.png
 linkImageAlt: "Секция «Бегущая лента изображений» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/image-marquee"
 ---
 
 import { Image } from 'astro:assets'
@@ -36,7 +37,7 @@ import phone from '../../../../assets/image-marquee/phone.png'
   <figcaption>Те же три варианта на телефоне. Высота изображений и промежутки между ними такие же, как на компьютере, поэтому в ширину экрана помещается меньше изображений.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/image-marquee" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

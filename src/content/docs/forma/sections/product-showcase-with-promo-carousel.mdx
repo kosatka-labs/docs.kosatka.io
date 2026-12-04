@@ -3,6 +3,7 @@ title: "Подборка товаров с промокаруселью"
 description: "Секция показывает подборку от 1 до 12 товаров и карусель до трёх фото, которые сменяются сами, по умолчанию раз в три секунды."
 linkImage: ../../../../assets/product-showcase-with-promo-carousel/desktop-product.png
 linkImageAlt: "Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/product-showcase-with-promo-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -38,7 +39,7 @@ import phoneProduct from '../../../../assets/product-showcase-with-promo-carouse
   <figcaption>Товар с баннерами на телефоне. Карусель фото стоит над товаром, подзаголовок — под заголовком. Стрелок нет, внизу фото — кнопка «Смотреть все» и счётчик «01 / 03».</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/product-showcase-with-promo-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

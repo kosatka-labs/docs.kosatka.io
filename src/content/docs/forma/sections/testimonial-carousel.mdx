@@ -3,6 +3,7 @@ title: "Карусель отзывов"
 description: "Секция нужна для отзывов покупателей: в демо-магазине — отзывы о праймере и спрее для фиксации макияжа."
 linkImage: ../../../../assets/testimonial-carousel/desktop.png
 linkImageAlt: "Секция «Карусель отзывов» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/testimonial-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -32,7 +33,7 @@ import phone from '../../../../assets/testimonial-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок, вводный блок и отзывы стоят друг под другом. Виден один отзыв, у правого края — следующий. Стрелок нет: отзывы листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/testimonial-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 
@@ -54,3 +55,7 @@ import phone from '../../../../assets/testimonial-carousel/phone.png'
 ## Где стоит в демо-магазине
 
 [Страница секции](https://forma.themes.kosatka.agency/testimonial-carousel) · [Все секции шаблона](https://forma.themes.kosatka.agency/design-sections)
+
+## Другие секции для тех же задач
+
+- Показать опыт покупателей: [Карусель отзывов в две колонки](/forma/sections/testimonial-pair-carousel/)

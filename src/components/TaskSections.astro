@@ -1,0 +1,41 @@
+---
+// Лента секций на странице задачи продаж.
+// Название, описание, снимок и адрес в демо-магазине берутся со страницы секции: на странице задачи их не переписывают.
+import { Image } from 'astro:assets'
+import { getEntry } from 'astro:content'
+import { LinkButton } from 'starlight-theme-nova/components'
+import { sectionId, taskOfPage } from '../data/forma-tasks.mjs'
+
+const task = taskOfPage(Astro.locals.starlightRoute.id)
+if (!task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
+
+const sections = await Promise.all(
+  task.sections.map(async (slug) => {
+    const entry = await getEntry('docs', sectionId(slug))
+    if (!entry) throw new Error(`У задачи «${task.title}» нет страницы секции ${slug}`)
+    const { title, description, linkImage, linkImageAlt, demoUrl } = entry.data
+    if (!description || !linkImage || !linkImageAlt || !demoUrl) {
+      throw new Error(`На странице секции ${slug} нет описания, снимка для ссылок или адреса в демо-магазине`)
+    }
+    return { slug, title, description, linkImage, linkImageAlt, demoUrl }
+  }),
+)
+---
+
+{
+  sections.map((section) => (
+    <section class="task-section" aria-labelledby={section.slug}>
+      <h2 id={section.slug}>{section.title}</h2>
+      <p>{section.description}</p>
+      <figure class="shot">
+        <Image src={section.linkImage} width={1600} alt={section.linkImageAlt} />
+      </figure>
+      <p class="task-section__links">
+        <LinkButton href={`/${sectionId(section.slug)}/`}>Подробнее о секции</LinkButton>
+        <LinkButton href={section.demoUrl} variant="secondary" icon="external" iconPlacement="end">
+          Открыть в демо-магазине
+        </LinkButton>
+      </p>
+    </section>
+  ))
+}

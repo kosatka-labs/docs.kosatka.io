@@ -3,6 +3,7 @@ title: "Карусель изображений"
 description: "Секция нужна, чтобы показать применение товара: в ней ряд квадратных фото, который листается сам, по умолчанию раз в три секунды. У каждого фото может быть заголовок и своя ссылка."
 linkImage: ../../../../assets/image-carousel/desktop.png
 linkImageAlt: "Секция «Карусель изображений» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/image-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -38,7 +39,7 @@ import phone from '../../../../assets/image-carousel/phone.png'
   <figcaption>Первый вариант на телефоне. Заголовок стоит над рядом, видна одна карточка и часть следующей. Стрелок нет: карточки листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/image-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

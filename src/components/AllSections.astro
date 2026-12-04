@@ -1,0 +1,113 @@
+---
+// Страница «Все секции»: строка о шаблоне, вводное предложение и список всех секций по алфавиту.
+// Секции и версия — из src/data/forma-sections.mjs, задачи продаж — из src/data/forma-tasks.mjs.
+// Есть у секции страница или нет, видно по файлам в src/content/docs/forma/sections/: строка со страницей — ссылка,
+// без страницы — название и пометка. Числа считаются здесь же.
+import { getCollection } from 'astro:content'
+import { sections, sectionsByTitle, version } from '../data/forma-sections.mjs'
+import { countSections, sectionId, tasks } from '../data/forma-tasks.mjs'
+
+const pages = new Map(
+  (await getCollection('docs', ({ id }) => id.startsWith(sectionId('')))).map((entry) => [entry.id, entry]),
+)
+
+// Название секции одно — из schema.json. Страница с другим названием или секцией не из списка останавливает сборку.
+for (const id of pages.keys()) {
+  const section = sections.find((item) => sectionId(item.slug) === id)
+  if (!section) throw new Error(`Страница ${id}: такой секции нет в src/data/forma-sections.mjs`)
+  const { title } = pages.get(id).data
+  if (title !== section.title) {
+    throw new Error(`Страница ${id} называется «${title}», а в schema.json — «${section.title}»`)
+  }
+}
+
+const rows = sectionsByTitle.map(({ slug, title }) => {
+  const hasPage = pages.has(sectionId(slug))
+  return {
+    slug,
+    title,
+    href: hasPage ? `/${sectionId(slug)}/` : undefined,
+    // У секции без страницы — только название и пометка.
+    tasks: hasPage ? tasks.filter((task) => task.sections.includes(slug)).map((task) => task.title) : [],
+  }
+})
+const withPage = rows.filter((row) => row.href).length
+// Когда страницы выйдут у всех секций, фраза о документации, которая готовится, уходит сама.
+const pagesSentence =
+  withPage === rows.length
+    ? 'Своя страница есть у каждой.'
+    : `Своя страница есть у ${withPage} из них, у остальных документация готовится.`
+// Не у каждой секции со страницей есть задачи продаж, поэтому фраза о них не обещает их в каждой строке.
+const intro = `Секции стоят по алфавиту. ${pagesSentence} Задачи продаж рядом с названием — те, которые решает секция.`
+---
+
+<p>Шаблон «Форма» для Яндекс&nbsp;КИТ · Версия&nbsp;{version} · {countSections(rows.length).replace(' ', ' ')}</p>
+
+<p>{intro}</p>
+
+<ul class="all-sections" aria-label="Секции шаблона «Форма»">
+  {
+    rows.map((row) => (
+      <li class="all-sections__row">
+        <h2 id={row.slug} class:list={['all-sections__name', { 'all-sections__name--pending': !row.href }]}>
+          {row.href ? <a href={row.href}>{row.title}</a> : row.title}
+        </h2>
+        {row.href ? (
+          row.tasks.length > 0 && <p class="all-sections__tasks">{row.tasks.join(' · ')}</p>
+        ) : (
+          <p class="all-sections__pending">Документация готовится</p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .all-sections {
+    container-type: inline-size;
+    margin-top: 2rem;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .all-sections__row {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  /* Широкая колонка: название слева, задачи продаж или пометка справа. Узкая — одно под другим. */
+  @container (min-width: 34rem) {
+    .all-sections__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: baseline;
+    }
+  }
+  .all-sections__name {
+    margin: 0;
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    line-height: var(--sl-line-height-headings);
+  }
+  .all-sections__name a {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  .all-sections__name--pending {
+    color: var(--sl-color-gray-2);
+    font-weight: 400;
+  }
+  .all-sections__tasks,
+  .all-sections__pending {
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .all-sections__pending {
+    justify-self: start;
+    padding: 0 0.625rem;
+    border: 1px dashed var(--sl-color-gray-4);
+    border-radius: 999px;
+  }
+</style>

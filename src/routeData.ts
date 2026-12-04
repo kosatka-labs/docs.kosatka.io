@@ -3,6 +3,7 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 import { getImage } from 'astro:assets'
 import { getEntry } from 'astro:content'
+import { sectionsByTitle } from './data/forma-sections.mjs'
 import { sectionId, taskOfPage } from './data/forma-tasks.mjs'
 
 const PLATFORM = 'Яндекс КИТ'
@@ -82,6 +83,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   if (toc) {
     for (const { slug, entry: section } of taskSections) {
       if (section) toc.items.push({ depth: 2, slug, text: section.data.title, children: [] })
+    }
+    // Страница «Все секции»: список секций ставит компонент AllSections. Оглавление — по тому же списку и в том же порядке.
+    if (id === 'forma/sections' && entry.body?.includes('<AllSections')) {
+      for (const { slug, title } of sectionsByTitle) toc.items.push({ depth: 2, slug, text: title, children: [] })
     }
   }
 

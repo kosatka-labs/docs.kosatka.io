@@ -3,6 +3,7 @@ title: "Заголовок секции"
 description: "Секция нужна для заголовка с описанием над другими секциями: в демо-магазине она подписывает секции на их страницах и на странице «Все секции шаблона»."
 linkImage: ../../../../assets/section-heading/desktop.png
 linkImageAlt: "Секция «Заголовок секции» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/section-heading"
 ---
 
 import { Image } from 'astro:assets'
@@ -36,7 +37,7 @@ import phone from '../../../../assets/section-heading/phone.png'
   <figcaption>Первый вариант на телефоне. Заголовок, описание и кнопка стоят друг под другом.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/section-heading" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

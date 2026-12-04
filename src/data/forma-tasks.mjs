@@ -2,9 +2,6 @@
 // Один источник для бокового меню, страниц задач и их оглавления.
 // Порядок задач и секций — как в меню демо-магазина.
 
-/** Адрес демо-магазина шаблона «Форма». */
-const DEMO = 'https://forma.themes.kosatka.agency'
-
 export const tasks = [
   {
     slug: 'show-collections',
@@ -55,12 +52,6 @@ export function taskOfPage(id) {
 
 /** Адрес страницы секции в документации. */
 export const sectionId = (section) => `forma/sections/${section}`
-
-// Страница секции в демо-магазине называется как папка секции. Исключения — здесь.
-const demoPaths = { 'benefit-grid': 'benefits' }
-
-/** Адрес страницы секции в демо-магазине. */
-export const demoUrl = (section) => `${DEMO}/${demoPaths[section] ?? section}`
 
 /** «1 секция», «3 секции», «6 секций». */
 export function countSections(count) {

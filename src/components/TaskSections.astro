@@ -1,10 +1,10 @@
 ---
 // Лента секций на странице задачи продаж.
-// Название, описание и снимок берутся со страницы секции: на странице задачи их не переписывают.
+// Название, описание, снимок и адрес в демо-магазине берутся со страницы секции: на странице задачи их не переписывают.
 import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
 import { LinkButton } from 'starlight-theme-nova/components'
-import { demoUrl, sectionId, taskOfPage } from '../data/forma-tasks.mjs'
+import { sectionId, taskOfPage } from '../data/forma-tasks.mjs'
 
 const task = taskOfPage(Astro.locals.starlightRoute.id)
 if (!task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
@@ -13,11 +13,11 @@ const sections = await Promise.all(
   task.sections.map(async (slug) => {
     const entry = await getEntry('docs', sectionId(slug))
     if (!entry) throw new Error(`У задачи «${task.title}» нет страницы секции ${slug}`)
-    const { title, description, linkImage, linkImageAlt } = entry.data
-    if (!description || !linkImage || !linkImageAlt) {
-      throw new Error(`На странице секции ${slug} нет описания или снимка для ссылок`)
+    const { title, description, linkImage, linkImageAlt, demoUrl } = entry.data
+    if (!description || !linkImage || !linkImageAlt || !demoUrl) {
+      throw new Error(`На странице секции ${slug} нет описания, снимка для ссылок или адреса в демо-магазине`)
     }
-    return { slug, title, description, linkImage, linkImageAlt }
+    return { slug, title, description, linkImage, linkImageAlt, demoUrl }
   }),
 )
 ---
@@ -32,7 +32,7 @@ const sections = await Promise.all(
       </figure>
       <p class="task-section__links">
         <LinkButton href={`/${sectionId(section.slug)}/`}>Подробнее о секции</LinkButton>
-        <LinkButton href={demoUrl(section.slug)} variant="secondary" icon="external" iconPlacement="end">
+        <LinkButton href={section.demoUrl} variant="secondary" icon="external" iconPlacement="end">
           Открыть в демо-магазине
         </LinkButton>
       </p>

@@ -3,6 +3,7 @@ title: "Карусель медиабаннеров"
 description: "Секция нужна для баннеров: например, о распродаже или о новинках. Баннер — это фото или видео с двумя заголовками."
 linkImage: ../../../../assets/media-banner-carousel/desktop-carousel.png
 linkImageAlt: "Секция «Карусель медиабаннеров» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/media-banner-carousel"
 ---
 
 import { Image } from 'astro:assets'
@@ -38,7 +39,7 @@ import phoneCarousel from '../../../../assets/media-banner-carousel/phone-carous
   <figcaption>Карусель из баннеров — поддержка видеобаннеров, первый слайд на телефоне. Заголовки стоят друг под другом вверху слева, ссылки на категории и кнопка — внизу слева. Стрелок нет. Файла для телефона у слайда нет, поэтому стоит фото для компьютера, обрезанное по краям.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/media-banner-carousel" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

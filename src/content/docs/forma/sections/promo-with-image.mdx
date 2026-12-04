@@ -3,6 +3,7 @@ title: Промоблок с изображением
 description: "Секция нужна для анонса: например, одного из брендов магазина или новой коллекции. В неё помещаются логотип, крупный заголовок, до трёх фото и вращающийся значок."
 linkImage: ../../../../assets/promo-with-image/desktop-slider.png
 linkImageAlt: "Секция «Промоблок с изображением» шаблона «Форма» на компьютере"
+demoUrl: "https://forma.themes.kosatka.agency/promo-with-image"
 ---
 
 import { Image } from 'astro:assets'
@@ -38,7 +39,7 @@ import phoneSlider from '../../../../assets/promo-with-image/phone-slider.png'
   <figcaption>Промоблок со слайдером на телефоне. Логотип, заголовок и кнопка стоят над фото.</figcaption>
 </figure>
 
-<LinkButton href="https://forma.themes.kosatka.agency/promo-with-image" icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
 
 ## Что настраивается
 

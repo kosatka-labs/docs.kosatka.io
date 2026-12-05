@@ -4,6 +4,7 @@
 import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
 import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from './DemoButton.astro'
 import { sectionId, taskOfPage } from '../data/forma-tasks.mjs'
 
 const task = taskOfPage(Astro.locals.starlightRoute.id)
@@ -32,9 +33,7 @@ const sections = await Promise.all(
       </figure>
       <p class="task-section__links">
         <LinkButton href={`/${sectionId(section.slug)}/`}>Подробнее о секции</LinkButton>
-        <LinkButton href={section.demoUrl} variant="secondary" icon="external" iconPlacement="end">
-          Открыть в демо-магазине
-        </LinkButton>
+        <DemoButton href={section.demoUrl} variant="secondary">Открыть в демо-магазине</DemoButton>
       </p>
     </section>
   ))

@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/product-showcase-with-promo-carous
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktopProduct from '../../../../assets/product-showcase-with-promo-carousel/desktop-product.png'
 import desktopCollection from '../../../../assets/product-showcase-with-promo-carousel/desktop-collection.png'
 import phoneProduct from '../../../../assets/product-showcase-with-promo-carousel/phone-product.png'
@@ -39,7 +39,7 @@ import phoneProduct from '../../../../assets/product-showcase-with-promo-carouse
   <figcaption>Товар с баннерами на телефоне. Карусель фото стоит над товаром, подзаголовок — под заголовком. Стрелок нет, внизу фото — кнопка «Смотреть все» и счётчик «01 / 03».</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

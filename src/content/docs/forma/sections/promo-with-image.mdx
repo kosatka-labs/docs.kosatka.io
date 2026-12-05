@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/promo-with-image"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktopSlider from '../../../../assets/promo-with-image/desktop-slider.png'
 import desktopImageLeft from '../../../../assets/promo-with-image/desktop-image-left.png'
 import phoneSlider from '../../../../assets/promo-with-image/phone-slider.png'
@@ -39,7 +39,7 @@ import phoneSlider from '../../../../assets/promo-with-image/phone-slider.png'
   <figcaption>Промоблок со слайдером на телефоне. Логотип, заголовок и кнопка стоят над фото.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

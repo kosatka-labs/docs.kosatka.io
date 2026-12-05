@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/image-carousel"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/image-carousel/desktop.png'
 import desktopAutoplay from '../../../../assets/image-carousel/desktop-autoplay.png'
 import phone from '../../../../assets/image-carousel/phone.png'
@@ -39,7 +39,7 @@ import phone from '../../../../assets/image-carousel/phone.png'
   <figcaption>Первый вариант на телефоне. Заголовок стоит над рядом, видна одна карточка и часть следующей. Стрелок нет: карточки листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

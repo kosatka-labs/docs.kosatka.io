@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/section-heading"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/section-heading/desktop.png'
 import desktopShort from '../../../../assets/section-heading/desktop-short.png'
 import phone from '../../../../assets/section-heading/phone.png'
@@ -37,7 +37,7 @@ import phone from '../../../../assets/section-heading/phone.png'
   <figcaption>Первый вариант на телефоне. Заголовок, описание и кнопка стоят друг под другом.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

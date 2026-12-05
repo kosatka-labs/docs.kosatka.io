@@ -1,6 +1,8 @@
 ---
 // Вкладки шаблонов наверху бокового меню: какой шаблон открыт и переход к другому.
-// Шаблоны и их адреса — из плагина starlight-sidebar-topics, настройка — в astro.config.mjs.
+// Шаблоны, их адреса и значки — из плагина starlight-sidebar-topics, настройка — в astro.config.mjs.
+import { Icon } from '@astrojs/starlight/components'
+
 const { hasSidebar } = Astro.locals.starlightRoute
 const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics
 ---
@@ -11,6 +13,7 @@ const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics
       {topics.map((topic) => (
         <li>
           <a href={topic.link} aria-current={topic.isCurrent ? 'true' : undefined}>
+            {topic.icon && <Icon name={topic.icon} class="template-tabs__icon" />}
             {topic.label}
           </a>
         </li>
@@ -32,7 +35,9 @@ const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics
     border-radius: 0.75rem;
   }
   a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     padding: 0.4375rem 0.625rem;
     border: 1px solid transparent;
     border-radius: 0.5rem;
@@ -50,5 +55,13 @@ const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics
     background: var(--sl-color-black);
     border-color: var(--sl-color-hairline-light);
     color: var(--sl-color-white);
+  }
+  /* Значок: приглушённый у закрытого шаблона, цвета акцента — у открытого. */
+  a :global(.template-tabs__icon) {
+    flex-shrink: 0;
+    color: var(--sl-color-gray-3);
+  }
+  a[aria-current] :global(.template-tabs__icon) {
+    color: var(--sl-color-text-accent);
   }
 </style>

@@ -1,27 +1,27 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import starlightSidebarTopics from 'starlight-sidebar-topics'
-import { tasks } from './src/data/forma-tasks.mjs'
+import { existsSync } from 'node:fs'
+import { templates } from './src/data/templates.mjs'
 
-// 16 секций, которые выставлены в демо-магазине: по алфавиту, название — из schema.json.
-const sections = [
-  'image-marquee',
-  'text-marquee',
-  'faq-with-content',
-  'section-heading',
-  'image-carousel',
-  'media-banner-carousel',
-  'testimonial-carousel',
-  'testimonial-pair-carousel',
-  'article-carousel',
-  'product-carousel',
-  'product-carousel-with-images',
-  'product-showcase-with-promo-carousel',
-  'benefit-grid',
-  'promo-with-image',
-  'promo-card-grid',
-  'newsletter-form-with-image',
-]
+/**
+ * Боковое меню шаблона. Страницы шаблона в меню нет: на неё ведёт вкладка.
+ * Задачи продаж — названия и порядок из src/data/<шаблон>-tasks.mjs.
+ * Секции — те, у которых есть страница в src/content/docs/<шаблон>/sections/: по алфавиту, название — из schema.json.
+ */
+function sidebarOf({ slug, tasks, sectionsByTitle }) {
+  const withPage = sectionsByTitle.filter((section) =>
+    existsSync(new URL(`./src/content/docs/${slug}/sections/${section.slug}.mdx`, import.meta.url)),
+  )
+  return [
+    { label: 'Задачи продаж', items: tasks.map((task) => ({ label: task.title, slug: `${slug}/tasks/${task.slug}` })) },
+    {
+      label: 'Секции',
+      items: [`${slug}/sections`, `${slug}/settings`, ...withPage.map((section) => `${slug}/sections/${section.slug}`)],
+    },
+    { label: 'История изменений', slug: `${slug}/changelog` },
+  ]
+}
 
 export default defineConfig({
   site: 'https://docs.kosatka.io',
@@ -50,30 +50,13 @@ export default defineConfig({
             link: '/forma/',
             // Значок вкладки шаблона — из встроенного набора Starlight.
             icon: 'puzzle',
-            // Страницы /forma/ в меню нет: на неё ведёт вкладка шаблона.
-            items: [
-              {
-                label: 'Задачи продаж',
-                // Девять задач продаж: названия и порядок — в src/data/forma-tasks.mjs.
-                items: tasks.map(({ slug, title }) => ({ label: title, slug: `forma/tasks/${slug}` })),
-              },
-              {
-                label: 'Секции',
-                items: [
-                  'forma/sections',
-                  'forma/settings',
-                  ...sections.map((slug) => `forma/sections/${slug}`),
-                ],
-              },
-              { label: 'История изменений', slug: 'forma/changelog' },
-            ],
+            items: sidebarOf(templates.forma),
           },
           {
             label: 'Шаблон «Аура»',
             link: '/aura/',
             icon: 'sun',
-            // Других страниц у шаблона пока нет, поэтому меню под вкладками пустое.
-            items: [],
+            items: sidebarOf(templates.aura),
           },
         ]),
       ],

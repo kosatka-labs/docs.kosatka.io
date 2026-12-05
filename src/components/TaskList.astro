@@ -1,14 +1,18 @@
 ---
-// Задачи продаж шаблона «Форма» списком: название — ссылка на страницу задачи, рядом — сколько секций её решают.
-// Задачи, их порядок и секции — из src/data/forma-tasks.mjs.
-import { countSections, tasks } from '../data/forma-tasks.mjs'
+// Задачи продаж шаблона списком: название — ссылка на страницу задачи, рядом — сколько секций её решают.
+// Шаблон определяется по адресу страницы. Задачи, их порядок и секции — из src/data/<шаблон>-tasks.mjs.
+import { countSections, templateOfPage } from '../data/templates.mjs'
+
+const template = templateOfPage(Astro.locals.starlightRoute.id)
+if (!template) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница шаблона`)
+const { tasks } = template
 ---
 
-<ul class="task-list" aria-label="Задачи продаж шаблона «Форма»">
+<ul class="task-list" aria-label={`Задачи продаж шаблона «${template.name}»`}>
   {
     tasks.map((task) => (
       <li class="task-list__row">
-        <a href={`/forma/tasks/${task.slug}/`}>{task.title}</a>
+        <a href={`/${template.slug}/tasks/${task.slug}/`}>{task.title}</a>
         <span class="task-list__count">{countSections(task.sections.length)}</span>
       </li>
     ))

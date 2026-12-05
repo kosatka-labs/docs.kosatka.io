@@ -3,7 +3,7 @@
 import { defineRouteMiddleware } from '@astrojs/starlight/route-data'
 import { getImage } from 'astro:assets'
 import { getEntry } from 'astro:content'
-import { sectionId, taskOfPage } from './data/forma-tasks.mjs'
+import { sectionId, taskOfPage, templateOfPage } from './data/templates.mjs'
 
 const PLATFORM = 'Яндекс КИТ'
 const BRAND = '«Косатка»'
@@ -75,9 +75,13 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // Страница задачи продаж: секции в ней ставит компонент TaskSections, поэтому Starlight не видит их заголовков.
   // Оглавление справа дописываем здесь, по тому же списку секций. У страницы-заглушки ленты секций нет.
   const task = entry.body?.includes('<TaskSections') ? taskOfPage(id) : undefined
-  const taskSections = task
-    ? await Promise.all(task.sections.map(async (slug) => ({ slug, entry: await getEntry('docs', sectionId(slug)) })))
-    : []
+  const template = templateOfPage(id)
+  const taskSections =
+    task && template
+      ? await Promise.all(
+          task.sections.map(async (slug) => ({ slug, entry: await getEntry('docs', sectionId(template, slug)) })),
+        )
+      : []
   const { toc } = context.locals.starlightRoute
   if (toc) {
     for (const { slug, entry: section } of taskSections) {

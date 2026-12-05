@@ -1,0 +1,34 @@
+---
+title: "Обзор шаблона «Аура»"
+description: "Шаблон «Аура» для магазина на Яндекс КИТ: задачи продаж, которые решают его секции, список всех секций и страницы демо-магазина."
+---
+
+import DemoButton from '../../../components/DemoButton.astro'
+import TaskList from '../../../components/TaskList.astro'
+import { demoPages } from '../../../data/aura-demo.mjs'
+import { sections, version } from '../../../data/aura-sections.mjs'
+import { countSections } from '../../../data/templates.mjs'
+
+{/* Неразрывные пробелы: «Яндекс КИТ», «Версия 2.0.0» и «47 секций» не рвутся на телефоне. Видимый текст строки тот же. */}
+
+<p>Шаблон для магазина на Яндекс&nbsp;КИТ · Версия&nbsp;{version} · {countSections(sections.length).replace(' ', ' ')}</p>
+
+Шаблон «Аура» — набор секций и общих настроек оформления магазина. В магазин шаблон ставит агентство «Косатка», оно же его обновляет.
+
+## Задачи продаж
+
+Задача продаж — то, что магазин делает для покупателя на пути к заказу. Рядом с названием задачи стоит число секций, которые её решают.
+
+<TaskList />
+
+## Секции
+
+<p><a href="/aura/sections/">Все {countSections(sections.length)}</a> шаблона стоят одним списком по алфавиту.</p>
+
+## Демо-магазин
+
+В демо-магазине шаблон показан на товарах: две главные страницы, каталог, коллекция и три карточки товара.
+
+<div class="button-row">
+  {demoPages.map((page) => <DemoButton href={page.url} variant="secondary">{page.title}</DemoButton>)}
+</div>

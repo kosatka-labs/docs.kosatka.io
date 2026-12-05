@@ -42,23 +42,3 @@ export const tasks = [
   },
   { slug: 'newsletter', title: 'Поддерживать связь', sections: ['newsletter-form-with-image'] },
 ]
-
-/** Задача по адресу страницы, например `forma/tasks/faq`. У других страниц задачи нет. */
-export function taskOfPage(id) {
-  const [template, part, slug] = id.split('/')
-  if (template !== 'forma' || part !== 'tasks') return undefined
-  return tasks.find((task) => task.slug === slug)
-}
-
-/** Адрес страницы секции в документации. */
-export const sectionId = (section) => `forma/sections/${section}`
-
-/** «1 секция», «3 секции», «6 секций». */
-export function countSections(count) {
-  const tens = count % 100
-  const ones = count % 10
-  if (tens >= 11 && tens <= 14) return `${count} секций`
-  if (ones === 1) return `${count} секция`
-  if (ones >= 2 && ones <= 4) return `${count} секции`
-  return `${count} секций`
-}

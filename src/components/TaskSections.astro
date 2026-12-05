@@ -31,9 +31,15 @@ const sections = await Promise.all(
       <figure class="shot">
         <Image src={section.linkImage} width={1600} alt={section.linkImageAlt} />
       </figure>
+      {/* Подписи короткие, чтобы обе кнопки стояли в одну строку и на телефоне шириной 320 px.
+          Название секции добавлено для экранного диктора: иначе на странице несколько одинаковых ссылок «Подробнее». */}
       <p class="task-section__links button-row">
-        <LinkButton href={`/${sectionId(section.slug)}/`}>Подробнее о секции</LinkButton>
-        <DemoButton href={section.demoUrl} variant="secondary">Открыть в демо-магазине</DemoButton>
+        <LinkButton href={`/${sectionId(section.slug)}/`}>
+          Подробнее<span class="sr-only"> о секции «{section.title}»</span>
+        </LinkButton>
+        <DemoButton href={section.demoUrl} variant="secondary">
+          <span class="sr-only">Секция «{section.title}» </span>В демо-магазине
+        </DemoButton>
       </p>
     </section>
   ))

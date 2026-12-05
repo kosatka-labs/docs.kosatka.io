@@ -1,0 +1,8 @@
+---
+// Боковое меню: наверху — вкладки шаблонов, ниже — обычное меню Starlight.
+import Default from '@astrojs/starlight/components/Sidebar.astro'
+import TemplateTabs from './TemplateTabs.astro'
+---
+
+<TemplateTabs />
+<Default><slot /></Default>

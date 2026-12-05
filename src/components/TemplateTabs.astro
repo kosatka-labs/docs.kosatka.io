@@ -1,0 +1,54 @@
+---
+// Вкладки шаблонов наверху бокового меню: какой шаблон открыт и переход к другому.
+// Шаблоны и их адреса — из плагина starlight-sidebar-topics, настройка — в astro.config.mjs.
+const { hasSidebar } = Astro.locals.starlightRoute
+const { isPageWithTopic, topics } = Astro.locals.starlightSidebarTopics
+---
+
+{
+  hasSidebar && isPageWithTopic && (
+    <ul class="template-tabs" aria-label="Шаблоны">
+      {topics.map((topic) => (
+        <li>
+          <a href={topic.link} aria-current={topic.isCurrent ? 'true' : undefined}>
+            {topic.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .template-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin: 0 0 1.25rem;
+    padding: 0.1875rem;
+    list-style: none;
+    background: var(--sl-color-gray-6);
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: 0.75rem;
+  }
+  a {
+    display: block;
+    padding: 0.4375rem 0.625rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: var(--sl-text-base);
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--sl-color-gray-2);
+    text-decoration: none;
+  }
+  a:hover,
+  a:focus-visible {
+    color: var(--sl-color-white);
+  }
+  a[aria-current] {
+    background: var(--sl-color-black);
+    border-color: var(--sl-color-hairline-light);
+    color: var(--sl-color-white);
+  }
+</style>

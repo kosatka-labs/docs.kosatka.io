@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/faq-with-content"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/faq-with-content/desktop.png'
 import phone from '../../../../assets/faq-with-content/phone.png'
 
@@ -33,7 +33,7 @@ import phone from '../../../../assets/faq-with-content/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок, фото и вопросы стоят друг под другом. В настройку «Фото для телефона (1:1, 1200 × 1200 px)» ничего не загрузили, поэтому на телефоне то же фото, что на компьютере.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

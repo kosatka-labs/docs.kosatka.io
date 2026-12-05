@@ -28,14 +28,18 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Шаблоны «Косатки»',
-      customCss: ['./src/styles/screenshots.css', './src/styles/tasks.css'],
+      customCss: ['./src/styles/screenshots.css', './src/styles/tasks.css', './src/styles/buttons.css'],
       // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
       // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.
       head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
       // Заголовок окна, текст и картинка для ссылок, навигационная цепочка — в src/routeData.ts.
       routeMiddleware: './src/routeData.ts',
-      // Боковое меню: наверху — вкладки шаблонов, ниже — обычное меню Starlight.
-      components: { Sidebar: './src/components/Sidebar.astro' },
+      components: {
+        // Боковое меню: наверху — вкладки шаблонов, ниже — обычное меню Starlight.
+        Sidebar: './src/components/Sidebar.astro',
+        // Шапка: на месте названия сайта — надпись DOCS. Само название остаётся в поле title выше.
+        SiteTitle: './src/components/SiteTitle.astro',
+      },
       locales: {
         root: { label: 'Русский', lang: 'ru' },
       },
@@ -44,6 +48,8 @@ export default defineConfig({
           {
             label: 'Шаблон «Форма»',
             link: '/forma/',
+            // Значок вкладки шаблона — из встроенного набора Starlight.
+            icon: 'puzzle',
             items: [
               { label: 'Обзор шаблона «Форма»', slug: 'forma' },
               {
@@ -65,6 +71,7 @@ export default defineConfig({
           {
             label: 'Шаблон «Аура»',
             link: '/aura/',
+            icon: 'sun',
             items: [{ label: 'Обзор шаблона «Аура»', slug: 'aura' }],
           },
         ]),

@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/media-banner-carousel"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktopCarousel from '../../../../assets/media-banner-carousel/desktop-carousel.png'
 import desktopVideo from '../../../../assets/media-banner-carousel/desktop-video.png'
 import phoneCarousel from '../../../../assets/media-banner-carousel/phone-carousel.png'
@@ -39,7 +39,7 @@ import phoneCarousel from '../../../../assets/media-banner-carousel/phone-carous
   <figcaption>Карусель из баннеров — поддержка видеобаннеров, первый слайд на телефоне. Заголовки стоят друг под другом вверху слева, ссылки на категории и кнопка — внизу слева. Стрелок нет. Файла для телефона у слайда нет, поэтому стоит фото для компьютера, обрезанное по краям.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

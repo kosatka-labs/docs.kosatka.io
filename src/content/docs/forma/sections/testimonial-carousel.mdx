@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/testimonial-carousel"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/testimonial-carousel/desktop.png'
 import phone from '../../../../assets/testimonial-carousel/phone.png'
 
@@ -33,7 +33,7 @@ import phone from '../../../../assets/testimonial-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок, вводный блок и отзывы стоят друг под другом. Виден один отзыв, у правого края — следующий. Стрелок нет: отзывы листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/benefits"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktopNumbers from '../../../../assets/benefit-grid/desktop-numbers.png'
 import desktopIcons from '../../../../assets/benefit-grid/desktop-icons.png'
 import phoneIcons from '../../../../assets/benefit-grid/phone-icons.png'
@@ -39,7 +39,7 @@ import phoneIcons from '../../../../assets/benefit-grid/phone-icons.png'
   <figcaption>Сервисные преимущества на телефоне. Карточки стоят одна под другой, и в каждой сверху вниз идут иконка, заголовок, описание и кнопка.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

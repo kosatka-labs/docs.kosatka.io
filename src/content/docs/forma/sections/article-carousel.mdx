@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/article-carousel"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/article-carousel/desktop.png'
 import phone from '../../../../assets/article-carousel/phone.png'
 
@@ -33,7 +33,7 @@ import phone from '../../../../assets/article-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Кнопка стоит под заголовком, над статьями. Видна одна статья и часть следующей; стрелок нет, статьи листают пальцем.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

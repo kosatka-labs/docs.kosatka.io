@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/product-carousel"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktop from '../../../../assets/product-carousel/desktop.png'
 import phone from '../../../../assets/product-carousel/phone.png'
 
@@ -33,7 +33,7 @@ import phone from '../../../../assets/product-carousel/phone.png'
   <figcaption>Та же секция на телефоне. Заголовок стоит над товарами, стрелок нет: товары листают пальцем. Видно один товар и край следующего, цена стоит под названием.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

@@ -7,7 +7,7 @@ demoUrl: "https://forma.themes.kosatka.agency/promo-card-grid"
 ---
 
 import { Image } from 'astro:assets'
-import { LinkButton } from '@astrojs/starlight/components'
+import DemoButton from '../../../../components/DemoButton.astro'
 import desktopFramed from '../../../../assets/promo-card-grid/desktop-framed.png'
 import desktopGrid from '../../../../assets/promo-card-grid/desktop-grid.png'
 import phoneFramed from '../../../../assets/promo-card-grid/phone-framed.png'
@@ -39,7 +39,7 @@ import phoneFramed from '../../../../assets/promo-card-grid/phone-framed.png'
   <figcaption>Вариант «Две карточки с рамкой — контент и кнопка при наведении» на телефоне. Карточки стоят одна под другой, между ними тонкая линия. Название — вверху каждой карточки, кнопка «Смотреть» — внизу. Настройка «Показывать название и кнопку постоянно» выключена, но на телефоне название и кнопка видны всегда.</figcaption>
 </figure>
 
-<LinkButton href={frontmatter.demoUrl} icon="external" iconPlacement="end">Открыть секцию в демо-магазине</LinkButton>
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 
 ## Что настраивается
 

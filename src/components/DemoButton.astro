@@ -1,0 +1,16 @@
+---
+// Кнопка в демо-магазин. Открывается в новом окне: читатель не теряет страницу документации.
+// rel="nofollow" просит поисковики не передавать по ссылке вес, noopener закрывает новому окну доступ к этому.
+import { LinkButton } from '@astrojs/starlight/components'
+
+interface Props {
+  href: string
+  variant?: 'primary' | 'secondary' | 'minimal'
+}
+
+const { href, variant = 'primary' } = Astro.props
+---
+
+<LinkButton href={href} variant={variant} icon="external" iconPlacement="end" target="_blank" rel="nofollow noopener">
+  <slot /><span class="sr-only">, откроется в новом окне</span>
+</LinkButton>

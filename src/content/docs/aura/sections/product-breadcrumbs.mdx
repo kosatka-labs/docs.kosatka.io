@@ -1,0 +1,42 @@
+---
+title: "Хлебные крошки товара"
+description: "Секция нужна, чтобы показать покупателю, где в магазине стоит товар: путь от главной страницы до названия товара."
+linkImage: ../../../../assets/aura/product-breadcrumbs/desktop.png
+linkImageAlt: "Секция «Хлебные крошки товара» шаблона «Аура» на компьютере"
+demoUrl: "https://aura.themes.kosatka.agency/products/nourishing-balzam-dlya-ruk-balsam-pine-cedar-100111"
+---
+
+import { Image } from 'astro:assets'
+import DemoButton from '../../../../components/DemoButton.astro'
+import desktop from '../../../../assets/aura/product-breadcrumbs/desktop.png'
+import phone from '../../../../assets/aura/product-breadcrumbs/phone.png'
+
+{/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
+
+Секция для магазина на Яндекс&nbsp;КИТ · В&nbsp;шаблоне с&nbsp;версии&nbsp;1.0.0
+
+## Какие задачи решает
+
+Секция нужна, чтобы показать покупателю, где в магазине стоит товар: путь от главной страницы до названия товара. В демо-магазине путь такой: «Главная», «Уход за руками» и название товара. Все звенья, кроме последнего, нажимаются, а название товара — нет.
+
+## Как выглядит
+
+<figure class="shot">
+  <Image src={desktop} width={1600} alt="Секция «Хлебные крошки товара» шаблона «Аура» на компьютере: путь «Главная», «Уход за руками» и название товара в одну строку" />
+  <figcaption>Путь из трёх звеньев: «Главная», «Уход за руками» и название товара. Между звеньями стоит косая черта; название товара не ссылка.</figcaption>
+</figure>
+
+<figure class="shot shot--phone">
+  <Image src={phone} width={750} alt="Секция «Хлебные крошки товара» шаблона «Аура» на телефоне: тот же путь в одну строку, название товара обрезано у правого края" />
+  <figcaption>Та же секция на телефоне. Путь стоит в одну строку, и название товара не помещается: у правого края текст плавно уходит в фон. Строка листается вбок.</figcaption>
+</figure>
+
+<DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
+
+## Что настраивается
+
+Своих настроек у секции нет. Палитра цветов и размеры секции — в [«Общих настройках»](/aura/settings/).
+
+## Где стоит в демо-магазине
+
+[Карточка товара](https://aura.themes.kosatka.agency/products/bakuchiol-retinol-alternative-serum-100132?variant=100132) · [Карточка товара, вариант 2](https://aura.themes.kosatka.agency/products/floral-face-moisturized-100038?variant=100038) · [Карточка товара, вариант 3](https://aura.themes.kosatka.agency/products/ukreplyayshchiiy-syvorotka-dlya-lica-orange-12-ml-100055?variant=100055)

@@ -7,7 +7,7 @@
 const DEMO = 'https://aura.themes.kosatka.agency'
 
 /** Секции, у которых в демо-магазине нет якоря: они стоят на страницах шаблона без подписи. */
-export const noAnchor = ['collections-all', 'favourites-product-list', 'product-breadcrumbs', 'product-details']
+export const noAnchor = ['favourites-product-list', 'product-breadcrumbs', 'product-details']
 
 export const tasks = [
   {
@@ -32,13 +32,8 @@ export const tasks = [
     slug: 'show-collections',
     title: 'Показать коллекции',
     demoPage: `${DEMO}/demo/show-collections`,
-    sections: [
-      'hero-cards-with-description',
-      'hero-cards-with-backdrop',
-      'collection-photo-cards',
-      'collection-color-links',
-      'collections-all',
-    ],
+    // «Список всех коллекций» под задачей пока не стоит: в демо-магазине на его месте секция из невыпущенной версии шаблона.
+    sections: ['hero-cards-with-description', 'hero-cards-with-backdrop', 'collection-photo-cards', 'collection-color-links'],
   },
   {
     // У задачи в демо-магазине нет страницы /demo/…: секции показаны на странице коллекции. Адрес задачи выбран для документации.

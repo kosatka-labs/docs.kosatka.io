@@ -4,6 +4,7 @@
 }
 .shot img {
   border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--kosatka-radius);
 }
 .shot figcaption {
   margin-top: 0.5rem;

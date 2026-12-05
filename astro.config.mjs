@@ -50,8 +50,8 @@ export default defineConfig({
             link: '/forma/',
             // Значок вкладки шаблона — из встроенного набора Starlight.
             icon: 'puzzle',
+            // Страницы /forma/ в меню нет: на неё ведёт вкладка шаблона.
             items: [
-              { label: 'Обзор шаблона «Форма»', slug: 'forma' },
               {
                 label: 'Задачи продаж',
                 // Девять задач продаж: названия и порядок — в src/data/forma-tasks.mjs.
@@ -72,7 +72,8 @@ export default defineConfig({
             label: 'Шаблон «Аура»',
             link: '/aura/',
             icon: 'sun',
-            items: [{ label: 'Обзор шаблона «Аура»', slug: 'aura' }],
+            // Других страниц у шаблона пока нет, поэтому меню под вкладками пустое.
+            items: [],
           },
         ]),
       ],

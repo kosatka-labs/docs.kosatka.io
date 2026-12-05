@@ -31,7 +31,7 @@ const sections = await Promise.all(
       <figure class="shot">
         <Image src={section.linkImage} width={1600} alt={section.linkImageAlt} />
       </figure>
-      <p class="task-section__links">
+      <p class="task-section__links button-row">
         <LinkButton href={`/${sectionId(section.slug)}/`}>Подробнее о секции</LinkButton>
         <DemoButton href={section.demoUrl} variant="secondary">Открыть в демо-магазине</DemoButton>
       </p>

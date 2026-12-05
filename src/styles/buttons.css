@@ -9,3 +9,13 @@
 .sl-markdown-content .sl-link-button svg {
   font-size: 1rem;
 }
+
+/* Несколько кнопок в ряд: на узком экране они переносятся и не слипаются. */
+.sl-markdown-content .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+}
+.sl-markdown-content .button-row .sl-link-button {
+  margin: 0;
+}

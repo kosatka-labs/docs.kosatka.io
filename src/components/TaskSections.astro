@@ -3,7 +3,7 @@
 // Название, описание, снимок и адрес в демо-магазине берутся со страницы секции: на странице задачи их не переписывают.
 import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
-import { LinkButton } from 'starlight-theme-nova/components'
+import { LinkButton } from '@astrojs/starlight/components'
 import { sectionId, taskOfPage } from '../data/forma-tasks.mjs'
 
 const task = taskOfPage(Astro.locals.starlightRoute.id)

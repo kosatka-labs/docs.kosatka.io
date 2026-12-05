@@ -1,7 +1,6 @@
 import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import starlightSidebarTopics from 'starlight-sidebar-topics'
-import starlightThemeNova from 'starlight-theme-nova'
 import { tasks } from './src/data/forma-tasks.mjs'
 
 // 16 секций, которые выставлены в демо-магазине: по алфавиту, название — из schema.json.
@@ -35,16 +34,12 @@ export default defineConfig({
       head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
       // Заголовок окна, текст и картинка для ссылок, навигационная цепочка — в src/routeData.ts.
       routeMiddleware: './src/routeData.ts',
+      // Боковое меню: наверху — вкладки шаблонов, ниже — обычное меню Starlight.
+      components: { Sidebar: './src/components/Sidebar.astro' },
       locales: {
         root: { label: 'Русский', lang: 'ru' },
       },
       plugins: [
-        starlightThemeNova({
-          nav: [
-            { label: 'Шаблон «Форма»', href: '/forma/' },
-            { label: 'Шаблон «Аура»', href: '/aura/' },
-          ],
-        }),
         starlightSidebarTopics([
           {
             label: 'Шаблон «Форма»',

@@ -29,9 +29,3 @@ mobile-starlight-toc summary {
 .sl-markdown-content .button-row .sl-link-button {
   margin: 0;
 }
-
-/* Выбор темы в шапке. Ширину Starlight подбирает под английские слова, и «Светлая» обрезается до «Свет…».
-   7.25em вмещает самое длинное слово, «Светлая», с запасом около 5 px. */
-starlight-theme-select select {
-  width: calc(7.25em + var(--sl-inline-padding) * 2);
-}

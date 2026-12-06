@@ -61,8 +61,7 @@ site-search dialog {
 starlight-toc a:focus-visible {
   border-radius: var(--kosatka-radius-focus);
 }
-/* Название группы в боковом меню и выбор темы в шапке — того же скругления, что строки меню и кнопки. */
-.sidebar-content summary,
-starlight-theme-select select {
+/* Название группы в боковом меню — того же скругления, что строки меню и кнопки. */
+.sidebar-content summary {
   border-radius: var(--kosatka-radius);
 }

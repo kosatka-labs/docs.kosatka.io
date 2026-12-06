@@ -1,0 +1,197 @@
+/* Правая часть шапки: кнопка «Главная» и выбор темы. Те же элементы стоят внизу выдвижного меню на узком экране.
+   Разметка — в src/components/SocialIcons.astro и src/components/ThemeSelect.astro. */
+
+/* Тёмная тема. */
+:root {
+  /* Текст кнопки «Главная». */
+  --kosatka-chip-text: #faf5f2;
+  /* Заливка кнопок под курсором. */
+  --kosatka-chip-fill-hover: rgb(255 255 255 / 0.1);
+  /* Круглая кнопка выбора темы: заливка, значок, значок под курсором. */
+  --kosatka-round-fill: rgb(255 255 255 / 0.1);
+  --kosatka-round-icon: #d5d0ce;
+  --kosatka-round-icon-hover: #f5f0ee;
+  /* Меню выбора темы. */
+  --kosatka-menu-fill: #110c0a;
+  --kosatka-menu-shadow: none;
+  /* Три значка в ряд: рамка, выбранный значок и его подложка, остальные значки. */
+  --kosatka-switch-line: rgb(255 255 255 / 0.07);
+  --kosatka-switch-on-fill: #1e1916;
+  --kosatka-switch-on: #e6e0de;
+  --kosatka-switch-off: #77726f;
+}
+/* Светлая тема. */
+:root[data-theme='light'] {
+  --kosatka-chip-text: #2d2725;
+  --kosatka-chip-fill-hover: rgb(17 12 10 / 0.1);
+  --kosatka-round-fill: rgb(45 39 37 / 0.04);
+  --kosatka-round-icon: #57524f;
+  --kosatka-round-icon-hover: #2d2725;
+  --kosatka-menu-fill: #ffffff;
+  --kosatka-menu-shadow: 0 20px 25px -5px rgb(119 114 111 / 0.05), 0 8px 10px -6px rgb(119 114 111 / 0.05);
+  --kosatka-switch-line: rgb(230 224 222 / 0.7);
+  --kosatka-switch-on-fill: rgb(230 224 222 / 0.5);
+  --kosatka-switch-on: #57524f;
+  --kosatka-switch-off: #a6a09e;
+}
+
+/* Между кнопками шапки 8 px; линии между ними нет. Starlight ставит линию после значков соцсетей. */
+header .right-group,
+header .social-icons {
+  gap: 0.5rem;
+}
+header .social-icons::after {
+  content: none;
+}
+
+/* Кнопка «Главная»: заливка, как у поля поиска в шапке. */
+.header-chip {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.875rem;
+  border-radius: var(--kosatka-radius);
+  background-color: var(--kosatka-field-fill);
+  color: var(--kosatka-chip-text);
+  font-size: var(--sl-text-sm);
+  font-weight: 500;
+  line-height: 1.25rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.header-chip:hover {
+  background-color: var(--kosatka-chip-fill-hover);
+}
+
+/* Значки тем. */
+kosatka-theme {
+  display: block;
+}
+kosatka-theme .theme-icon {
+  display: block;
+  font-size: 1rem;
+}
+
+/* Выбор темы в шапке: круглая кнопка, на ней значок выбранной темы. */
+kosatka-theme .theme-menu {
+  position: relative;
+}
+kosatka-theme .theme-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background-color: var(--kosatka-round-fill);
+  color: var(--kosatka-round-icon);
+  cursor: pointer;
+}
+kosatka-theme .theme-trigger:hover {
+  color: var(--kosatka-round-icon-hover);
+}
+kosatka-theme .theme-trigger .theme-icon {
+  display: none;
+}
+kosatka-theme[data-pref='auto'] .theme-trigger .theme-icon-auto,
+kosatka-theme[data-pref='light'] .theme-trigger .theme-icon-light,
+kosatka-theme[data-pref='dark'] .theme-trigger .theme-icon-dark {
+  display: block;
+}
+
+/* Меню: под кнопкой, правым краем по её правому краю. */
+kosatka-theme .theme-list {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: calc(100% + 0.125rem);
+  inset-inline-end: 0;
+  min-width: 8rem;
+  padding: 0.25rem;
+  border: 1px solid var(--kosatka-field-line);
+  border-radius: var(--kosatka-radius-media);
+  background-color: var(--kosatka-menu-fill);
+  box-shadow: var(--kosatka-menu-shadow);
+}
+kosatka-theme .theme-list[hidden] {
+  display: none;
+}
+kosatka-theme .theme-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: 0;
+  border-radius: var(--kosatka-radius);
+  background-color: transparent;
+  color: var(--sl-color-gray-1);
+  font-size: var(--sl-text-sm);
+  line-height: 1.25rem;
+  text-align: start;
+  white-space: nowrap;
+  cursor: pointer;
+}
+kosatka-theme .theme-item:hover {
+  background-color: var(--kosatka-field-fill);
+}
+kosatka-theme .theme-item:focus-visible {
+  background-color: var(--kosatka-row-hover);
+  outline-offset: -2px;
+}
+/* Выбранный пункт: цвет акцента и галочка справа. */
+kosatka-theme .theme-item[aria-checked='true'] {
+  color: var(--kosatka-accent);
+  font-weight: 500;
+}
+kosatka-theme .theme-check {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+  visibility: hidden;
+}
+kosatka-theme .theme-item[aria-checked='true'] .theme-check {
+  visibility: visible;
+}
+
+/* Низ выдвижного меню: «Главная» слева, выбор темы справа, на одной высоте. */
+.mobile-preferences {
+  align-items: center;
+}
+
+/* Выбор темы внизу выдвижного меню: три значка в ряд, выбранный — на подложке. В шапке этого ряда нет. */
+kosatka-theme .theme-switch {
+  display: none;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.125rem;
+  height: 2.375rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--kosatka-switch-line);
+  border-radius: 999rem;
+}
+.mobile-preferences kosatka-theme .theme-menu {
+  display: none;
+}
+.mobile-preferences kosatka-theme .theme-switch {
+  display: flex;
+}
+kosatka-theme .theme-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999rem;
+  background-color: transparent;
+  color: var(--kosatka-switch-off);
+  cursor: pointer;
+}
+kosatka-theme .theme-option .theme-icon {
+  font-size: 0.875rem;
+}
+kosatka-theme .theme-option[aria-pressed='true'] {
+  background-color: var(--kosatka-switch-on-fill);
+  color: var(--kosatka-switch-on);
+}

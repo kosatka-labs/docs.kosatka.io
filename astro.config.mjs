@@ -37,6 +37,7 @@ export default defineConfig({
         './src/styles/buttons.css',
         './src/styles/changelog.css',
         './src/styles/pagination.css',
+        './src/styles/header.css',
       ],
       // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
       // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.
@@ -54,6 +55,9 @@ export default defineConfig({
         Sidebar: './src/components/Sidebar.astro',
         // Шапка: на месте названия сайта — надпись DOCS. Само название остаётся в поле title выше.
         SiteTitle: './src/components/SiteTitle.astro',
+        // Правая часть шапки: на месте значков соцсетей — кнопка «Главная», на месте списка тем — круглая кнопка с меню.
+        SocialIcons: './src/components/SocialIcons.astro',
+        ThemeSelect: './src/components/ThemeSelect.astro',
         // Ссылка «Перейти к содержимому»: следом за ней стоит запасная картинка счётчика Яндекс Метрики.
         SkipLink: './src/components/SkipLink.astro',
       },

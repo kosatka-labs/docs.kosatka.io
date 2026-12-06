@@ -215,17 +215,49 @@ site-search dialog::backdrop {
   backdrop-filter: none;
 }
 
-/* Окно поиска на широком экране. Пока запрос пуст, окно — строка с полем: поле стоит в 6 px от краёв окна.
+/* Окно поиска — плавающая панель на экране любой ширины: от краёв экрана отступает, шириной не больше 640 px, высотой по содержимому.
+   Starlight на узком экране растягивает окно на весь экран.
+   Пока запрос пуст, окно — строка с полем: поле стоит в 6 px от краёв окна.
    Строки результатов и кнопка «Загрузить ещё» идут на ту же ширину, что и поле; текст о числе результатов отступает, как текст в строках. */
-@media (min-width: 50rem) {
+site-search dialog {
+  margin: 1.375rem auto auto;
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  height: max-content;
+  min-height: 0;
+  max-height: calc(100% - 2.375rem);
+}
+site-search .dialog-frame {
+  padding: 0.375rem;
+}
+#starlight__search .pagefind-ui__message {
+  padding-inline: 0.75rem;
+}
+@media (min-width: 40rem) {
   site-search dialog {
-    min-height: 0;
+    margin-block-start: 1.875rem;
+    width: calc(100% - 3rem);
+    max-height: calc(100% - 3.375rem);
   }
-  site-search .dialog-frame {
-    padding: 0.375rem;
+}
+@media (min-width: 48rem) {
+  site-search dialog {
+    margin-block-start: 3.375rem;
+    max-height: calc(100% - 6.375rem);
   }
-  #starlight__search .pagefind-ui__message {
-    padding-inline: 0.75rem;
+}
+
+/* Кнопка «Отменить» на узком экране стоит справа от поля; на широком экране её нет.
+   Место под кнопку рассчитано на её подпись: от поля и от края окна подпись отделяют 12 px. */
+#starlight__search {
+  --sl-search-cancel-space: 5.8125rem;
+}
+site-search button[data-close-modal] {
+  padding-inline: 0.75rem 0.375rem;
+}
+@media (min-width: 50rem) {
+  #starlight__search {
+    --sl-search-cancel-space: 0px;
   }
 }
 

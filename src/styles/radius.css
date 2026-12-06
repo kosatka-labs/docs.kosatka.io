@@ -31,11 +31,9 @@ site-search button[data-open-modal] {
   border-radius: 999rem;
 }
 
-/* На телефоне окно поиска занимает весь экран, углы у него прямые. */
-@media (min-width: 50rem) {
-  site-search dialog {
-    border-radius: var(--kosatka-radius-window);
-  }
+/* Окно поиска. */
+site-search dialog {
+  border-radius: var(--kosatka-radius-window);
 }
 /* Поле в окне поиска. */
 #starlight__search .pagefind-ui__search-input {

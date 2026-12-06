@@ -1,11 +1,16 @@
 ---
 // Страница «Все секции»: строка о шаблоне, вводное предложение и список всех секций по алфавиту.
-// Секции и версия — из src/data/forma-sections.mjs, задачи продаж — из src/data/forma-tasks.mjs.
-// Есть у секции страница или нет, видно по файлам в src/content/docs/forma/sections/: строка со страницей — ссылка,
+// Шаблон определяется по адресу страницы. Секции и версия — из src/data/<шаблон>-sections.mjs,
+// задачи продаж — из src/data/<шаблон>-tasks.mjs.
+// Есть у секции страница или нет, видно по файлам в src/content/docs/<шаблон>/sections/: строка со страницей — ссылка,
 // без страницы — название и пометка. Числа считаются здесь же.
 import { getCollection } from 'astro:content'
-import { sections, sectionsByTitle, version } from '../data/forma-sections.mjs'
-import { countSections, sectionId, tasks } from '../data/forma-tasks.mjs'
+import { countSections, sectionId as idOf, templateOfPage } from '../data/templates.mjs'
+
+const template = templateOfPage(Astro.locals.starlightRoute.id)
+if (!template) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница шаблона`)
+const { sections, sectionsByTitle, tasks, version } = template
+const sectionId = (slug) => idOf(template, slug)
 
 const pages = new Map(
   (await getCollection('docs', ({ id }) => id.startsWith(sectionId('')))).map((entry) => [entry.id, entry]),
@@ -14,7 +19,7 @@ const pages = new Map(
 // Название секции одно — из schema.json. Страница с другим названием или секцией не из списка останавливает сборку.
 for (const id of pages.keys()) {
   const section = sections.find((item) => sectionId(item.slug) === id)
-  if (!section) throw new Error(`Страница ${id}: такой секции нет в src/data/forma-sections.mjs`)
+  if (!section) throw new Error(`Страница ${id}: такой секции нет в src/data/${template.slug}-sections.mjs`)
   const { title } = pages.get(id).data
   if (title !== section.title) {
     throw new Error(`Страница ${id} называется «${title}», а в schema.json — «${section.title}»`)
@@ -33,19 +38,20 @@ const rows = sectionsByTitle.map(({ slug, title }) => {
 })
 const withPage = rows.filter((row) => row.href).length
 // Когда страницы выйдут у всех секций, фраза о документации, которая готовится, уходит сама.
+const withoutPage = rows.length - withPage
 const pagesSentence =
-  withPage === rows.length
+  withoutPage === 0
     ? 'Своя страница есть у каждой.'
-    : `Своя страница есть у ${withPage} из них, у остальных документация готовится.`
+    : `Своя страница есть у ${withPage} из них, у ${withoutPage === 1 ? 'одной' : 'остальных'} документация готовится.`
 // Не у каждой секции со страницей есть задачи продаж, поэтому фраза о них не обещает их в каждой строке.
 const intro = `Секции стоят по алфавиту. ${pagesSentence} Задачи продаж рядом с названием — те, которые решает секция.`
 ---
 
-<p>Шаблон «Форма» для Яндекс&nbsp;КИТ · Версия&nbsp;{version} · {countSections(rows.length).replace(' ', ' ')}</p>
+<p>Шаблон «{template.name}» для Яндекс&nbsp;КИТ · Версия&nbsp;{version} · {countSections(rows.length).replace(' ', ' ')}</p>
 
 <p>{intro}</p>
 
-<ul class="all-sections" aria-label="Секции шаблона «Форма»">
+<ul class="all-sections" aria-label={`Секции шаблона «${template.name}»`}>
   {
     rows.map((row) => (
       <li class="all-sections__row">

@@ -1,14 +1,17 @@
 ---
 // Лента секций на странице задачи продаж.
-// Название, описание, снимок и адрес в демо-магазине берутся со страницы секции: на странице задачи их не переписывают.
+// Название, описание и снимок берутся со страницы секции: на странице задачи их не переписывают.
+// Адрес в демо-магазине — якорь секции на странице этой задачи, а где такой страницы или якоря нет — адрес со страницы секции.
 import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
 import { LinkButton } from '@astrojs/starlight/components'
 import DemoButton from './DemoButton.astro'
-import { sectionId, taskOfPage } from '../data/forma-tasks.mjs'
+import { demoUrlInTask, sectionId as idOf, taskOfPage, templateOfPage } from '../data/templates.mjs'
 
+const template = templateOfPage(Astro.locals.starlightRoute.id)
 const task = taskOfPage(Astro.locals.starlightRoute.id)
-if (!task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
+if (!template || !task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
+const sectionId = (slug) => idOf(template, slug)
 
 const sections = await Promise.all(
   task.sections.map(async (slug) => {
@@ -18,7 +21,7 @@ const sections = await Promise.all(
     if (!description || !linkImage || !linkImageAlt || !demoUrl) {
       throw new Error(`На странице секции ${slug} нет описания, снимка для ссылок или адреса в демо-магазине`)
     }
-    return { slug, title, description, linkImage, linkImageAlt, demoUrl }
+    return { slug, title, description, linkImage, linkImageAlt, demoUrl: demoUrlInTask(template, task, slug, demoUrl) }
   }),
 )
 ---

@@ -1,9 +1,10 @@
 ---
 // Строка под названием задачи продаж: чья это задача и сколько секций шаблона её решают.
-import { countSections, taskOfPage } from '../data/forma-tasks.mjs'
+import { countSections, taskOfPage, templateOfPage } from '../data/templates.mjs'
 
+const template = templateOfPage(Astro.locals.starlightRoute.id)
 const task = taskOfPage(Astro.locals.starlightRoute.id)
-if (!task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
+if (!template || !task) throw new Error(`Страница ${Astro.locals.starlightRoute.id} — не страница задачи продаж`)
 ---
 
-<p>Задача продаж · Шаблон «Форма» для Яндекс&nbsp;КИТ · {countSections(task.sections.length).replace(' ', ' ')}</p>
+<p>Задача продаж · Шаблон «{template.name}» для Яндекс&nbsp;КИТ · {countSections(task.sections.length).replace(' ', ' ')}</p>

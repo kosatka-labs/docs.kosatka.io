@@ -35,9 +35,4 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
     width: auto;
     height: 2.25rem;
   }
-  /* Тёмно-синее тело косатки на тёмной шапке почти сливается с фоном, поэтому в тёмной теме оно светлее.
-     Цвет светлой темы записан в самом файле рисунка. */
-  :global([data-theme='dark']) .mark :global(.kosatka-body) {
-    fill: #3d41b8;
-  }
 </style>

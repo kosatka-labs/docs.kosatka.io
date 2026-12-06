@@ -38,6 +38,7 @@ export default defineConfig({
         './src/styles/changelog.css',
         './src/styles/pagination.css',
         './src/styles/header.css',
+        './src/styles/home.css',
       ],
       // Сайт открыт для поисковиков целиком. Если страницу нужно закрыть, запрет ставят в её шапке: поле head, метатег robots со словом noindex.
       // Страница с запретом в карту сайта не попадает — scripts/sitemap.mjs.

@@ -28,7 +28,13 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'Шаблоны «Косатки»',
-      customCss: ['./src/styles/radius.css', './src/styles/screenshots.css', './src/styles/tasks.css', './src/styles/buttons.css'],
+      customCss: [
+        './src/styles/radius.css',
+        './src/styles/screenshots.css',
+        './src/styles/tasks.css',
+        './src/styles/buttons.css',
+        './src/styles/changelog.css',
+      ],
       // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
       // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.
       head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],

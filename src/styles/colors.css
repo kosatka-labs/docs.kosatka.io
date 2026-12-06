@@ -58,6 +58,31 @@
   --kosatka-surface: #ffffff;
 }
 
+/* Печать — всегда светлой палитрой, как у Starlight: тёмная тема на бумаге дала бы бледный текст на белом.
+   Значения те же, что в светлой теме выше. */
+@media print {
+  :root {
+    --sl-color-white: #1e1916;
+    --sl-color-gray-1: #2d2725;
+    --sl-color-gray-2: #46403e;
+    --sl-color-gray-3: #706b68;
+    --sl-color-gray-4: #a6a09e;
+    --sl-color-gray-5: #d5d0ce;
+    --sl-color-gray-6: #ece6e3;
+    --sl-color-gray-7: #f6f0ed;
+    --sl-color-black: #fdf8f6;
+
+    --sl-color-accent-high: #7a2600;
+    --sl-color-accent: #b83a00;
+    --sl-color-accent-low: #fde7dd;
+
+    --sl-color-bg-nav: var(--sl-color-black);
+    --sl-color-bg-sidebar: var(--sl-color-black);
+
+    --kosatka-surface: #ffffff;
+  }
+}
+
 /* Открытая страница в боковом меню: светлая подложка цвета акцента и текст цвета акцента.
    Starlight заливает строку акцентом целиком. */
 .sidebar-content .top-level a[aria-current='page'],

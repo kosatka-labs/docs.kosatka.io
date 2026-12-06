@@ -1,14 +1,17 @@
 /* Скругление углов:
-   12 px — кнопки, строки бокового меню, «Предыдущая» и «Следующая», «На этой странице», подложка вкладок шаблонов;
+   12 px — кнопки, строки бокового меню, «Предыдущая» и «Следующая», «На этой странице», подложка вкладок шаблонов,
+           результаты и кнопки в окне поиска;
    9 px — элемент внутри подложки с отступом 3 px (выбранная вкладка шаблона);
-   16 px — снимки секций и окно поиска;
+   16 px — снимки секций и поле в окне поиска;
+   20 px — окно поиска;
    капсула — поле поиска в шапке.
    Стили Starlight и Pagefind лежат в слоях каскада, поэтому правила этого файла перекрывают их без повышения веса селектора. */
 :root {
   --kosatka-radius: 0.75rem;
   --kosatka-radius-inner: 0.5625rem;
   --kosatka-radius-media: 1rem;
-  /* Поле и кнопки внутри окна поиска. */
+  --kosatka-radius-window: 1.25rem;
+  /* Кнопки внутри окна поиска. */
   --pagefind-ui-border-radius: var(--kosatka-radius);
 }
 
@@ -28,8 +31,12 @@ site-search button[data-open-modal] {
 /* На телефоне окно поиска занимает весь экран, углы у него прямые. */
 @media (min-width: 50rem) {
   site-search dialog {
-    border-radius: var(--kosatka-radius-media);
+    border-radius: var(--kosatka-radius-window);
   }
+}
+/* Поле в окне поиска. */
+#starlight__search .pagefind-ui__search-input {
+  border-radius: var(--kosatka-radius-media);
 }
 
 /* Карточки результатов в окне поиска. */

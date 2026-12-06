@@ -5,13 +5,14 @@
    Шапка и боковое меню стоят на фоне страницы и отделены линиями. */
 
 :root {
-  /* Акцент заливкой: кнопка. Один в обеих темах. Текстом он не идёт: контраст с фоном светлой темы — 3,2. */
+  /* Акцент — один оранжевый в обеих темах: надпись в шапке, открытая страница в меню и оглавлении, значки, подчёркивание ссылок. */
   --kosatka-accent: #fc5000;
-  /* Текст на заливке акцента: контраст 5,2. У белого текста он 3,3. */
-  --kosatka-on-accent: #1e1916;
+  /* Заливка главной кнопки: тот же оранжевый, но светлее и спокойнее. */
+  --kosatka-accent-soft: #ff8c5a;
+  --kosatka-on-accent: #ffffff;
 }
 
-/* Тёмная тема. Контраст с фоном: текст — 9,9, подписи — 5,9, акцент текстом — 6,6. */
+/* Тёмная тема. Контраст с фоном: текст — 9,9, подписи — 5,9, акцент — 4,5. */
 :root,
 ::backdrop {
   --sl-color-white: #faf5f2;
@@ -23,19 +24,23 @@
   --sl-color-gray-6: #363533;
   --sl-color-black: #262625;
 
-  --sl-color-accent-low: #442c20;
-  --sl-color-accent: #fc5000;
-  --sl-color-accent-high: #ff8c5a;
+  /* Подложка открытой страницы в меню: акцент, смешанный с фоном один к девяти. */
+  --sl-color-accent-low: #3b2a21;
+  --sl-color-accent: var(--kosatka-accent);
+  --sl-color-accent-high: var(--kosatka-accent);
 
   --sl-color-bg-nav: var(--sl-color-black);
   --sl-color-bg-sidebar: var(--sl-color-black);
   --sl-color-hairline-shade: var(--sl-color-gray-6);
 
+  /* Затемнение страницы под окном поиска — одно в обеих темах. У Starlight оно сине-серое. */
+  --sl-color-backdrop-overlay: rgb(0 0 0 / 0.4);
+
   /* Подложка карточки: чуть светлее фона страницы. */
   --kosatka-surface: #2e2d2c;
 }
 
-/* Светлая тема. Контраст с фоном: текст — 9,7, подписи — 5,0, акцент текстом — 5,5. */
+/* Светлая тема. Контраст с фоном: текст — 9,7, подписи — 5,0, акцент — 3,2. */
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
   --sl-color-white: #1e1916;
@@ -49,7 +54,7 @@
   --sl-color-black: #fdf8f6;
 
   --sl-color-accent-high: #7a2600;
-  --sl-color-accent: #b83a00;
+  --sl-color-accent: var(--kosatka-accent);
   --sl-color-accent-low: #fde7dd;
 
   --sl-color-bg-nav: var(--sl-color-black);
@@ -73,7 +78,7 @@
     --sl-color-black: #fdf8f6;
 
     --sl-color-accent-high: #7a2600;
-    --sl-color-accent: #b83a00;
+    --sl-color-accent: var(--kosatka-accent);
     --sl-color-accent-low: #fde7dd;
 
     --sl-color-bg-nav: var(--sl-color-black);
@@ -81,6 +86,19 @@
 
     --kosatka-surface: #ffffff;
   }
+}
+
+/* Ссылка в тексте страницы: текст цвета заголовков, подчёркивание цвета акцента. По наведению линия толще.
+   Starlight красит акцентом сам текст ссылки. Кнопки и значок ссылки на заголовок правило не трогает. */
+.sl-markdown-content a:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)),
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)) {
+  color: var(--sl-color-white);
+  text-decoration-color: var(--kosatka-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+.sl-markdown-content a:hover:not(:where(.not-content *, .sl-link-button, .sl-anchor-link)) {
+  text-decoration-thickness: 2px;
 }
 
 /* Открытая страница в боковом меню: светлая подложка цвета акцента и текст цвета акцента.
@@ -92,12 +110,15 @@
   color: var(--sl-color-text-accent);
 }
 
-/* Главная кнопка: заливка акцентом, тёмный текст. */
+/* Главная кнопка: спокойная заливка, белый текст. */
 .sl-link-button.primary,
 .sl-link-button.primary:hover {
-  background: var(--kosatka-accent);
-  border-color: var(--kosatka-accent);
+  background: var(--kosatka-accent-soft);
+  border-color: var(--kosatka-accent-soft);
   color: var(--kosatka-on-accent);
+}
+.sl-link-button.primary:hover {
+  opacity: 0.9;
 }
 
 /* «Предыдущая» и «Следующая»: карточка на своей подложке, без тени. */
@@ -106,7 +127,17 @@
   box-shadow: none;
 }
 
-/* Поле в окне поиска: кольцо фокуса цвета акцента вместо синего кольца браузера. */
+/* Результат в окне поиска под курсором: обводка цвета акцента. Starlight берёт для неё тёмный оттенок акцента. */
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
+#starlight__search .pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):focus-within,
+#starlight__search .pagefind-ui__result-nested:hover,
+#starlight__search .pagefind-ui__result-nested:focus-within {
+  outline-color: var(--kosatka-accent);
+}
+
+/* Поле в окне поиска: рамка остаётся серой и в фокусе, кольца нет. Окно открывается с курсором в поле.
+   Starlight красит рамку акцентом, браузер добавляет своё кольцо. */
 #starlight__search .pagefind-ui__search-input:focus {
-  outline-color: var(--sl-color-accent);
+  --pagefind-ui-border: var(--sl-color-gray-5);
+  outline: none;
 }

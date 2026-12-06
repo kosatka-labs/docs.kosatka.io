@@ -18,9 +18,9 @@
   --pagefind-ui-border-radius: var(--kosatka-radius);
 }
 
-/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, круглая кнопка меню на телефоне, остальные — 4 и 8 px. */
+/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, остальные — 4 и 8 px.
+   Кнопка меню на узком экране круглая, её вид — в header.css. */
 .sl-link-button,
-.sl-menu-button,
 .pagination-links a,
 .sidebar-content .top-level a,
 mobile-starlight-toc .toggle {

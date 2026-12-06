@@ -1,4 +1,5 @@
-/* Правая часть шапки: кнопка «Главная» и выбор темы. Те же элементы стоят внизу выдвижного меню на узком экране.
+/* Кнопки шапки: «Главная» и выбор темы справа, на узком экране — кнопка выдвижного меню.
+   «Главная» и выбор темы стоят и внизу выдвижного меню на узком экране.
    Разметка — в src/components/SocialIcons.astro и src/components/ThemeSelect.astro. */
 
 /* Тёмная тема. */
@@ -192,6 +193,29 @@ kosatka-theme .theme-option .theme-icon {
   font-size: 0.875rem;
 }
 kosatka-theme .theme-option[aria-pressed='true'] {
+  background-color: var(--kosatka-switch-on-fill);
+  color: var(--kosatka-switch-on);
+}
+
+/* Кнопка выдвижного меню на узком экране: круглая, в том же виде, что кнопка выбора темы в шапке.
+   Пока меню открыто, она выглядит как выбранный значок в ряду выбора темы внизу этого меню.
+   Свойство display здесь не задаётся: им Starlight прячет кнопку на широком экране и при печати. */
+:root {
+  --sl-menu-button-size: 1.875rem;
+}
+.sl-menu-button {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 999rem;
+  background-color: var(--kosatka-round-fill);
+  color: var(--kosatka-round-icon);
+  box-shadow: none;
+}
+.sl-menu-button:hover {
+  color: var(--kosatka-round-icon-hover);
+}
+.sl-menu-button:has(~ :popover-open) {
   background-color: var(--kosatka-switch-on-fill);
   color: var(--kosatka-switch-on);
 }

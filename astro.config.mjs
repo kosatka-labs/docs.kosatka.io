@@ -38,7 +38,11 @@ export default defineConfig({
       ],
       // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
       // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.
-      head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+      head: [
+        { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+        // Значок сайта: Starlight сам ставит ссылку на /favicon.svg. Эта строка — запасной ICO для Safari, как советует документация Starlight.
+        { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+      ],
       // Заголовок окна, текст и картинка для ссылок, навигационная цепочка — в src/routeData.ts.
       routeMiddleware: './src/routeData.ts',
       components: {

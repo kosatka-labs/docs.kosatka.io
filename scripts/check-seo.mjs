@@ -1,7 +1,7 @@
 // Проверка собранных страниц для поиска.
 // Запуск после сборки: npm run check:seo, одна страница — npm run check:seo -- --only promo-with-image
 // Зависимостей нет: читает готовый HTML из папки сборки. Код выхода 1, если есть ошибки; предупреждения код не меняют.
-// Значка сайта и общей картинки для ссылок пока нет: это предупреждение, а не ошибка.
+// Общей картинки сайта для ссылок пока нет: это предупреждение, а не ошибка.
 // Пока на месте описания секции стоит заглушка, описания для выдачи нет — тоже предупреждение.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
@@ -65,7 +65,7 @@ function parse(file) {
     title: decode((headHtml.match(/<title>([\s\S]*?)<\/title>/i) ?? [])[1] ?? '').trim(),
     meta,
     canonical: links.find((link) => link.rel === 'canonical')?.href,
-    icon: links.find((link) => /icon/.test(link.rel ?? ''))?.href,
+    icons: links.filter((link) => /icon/.test(link.rel ?? '')).map((link) => link.href),
     jsonLd,
     h1: (source.match(/<h1\b/gi) ?? []).length,
     images: (main.match(/<img\b[^>]*>/gi) ?? []).map((tag) => ({ src: attr(tag, 'src'), alt: attr(tag, 'alt') })),
@@ -170,9 +170,11 @@ if (robots === null) siteErrors.push('нет robots.txt')
 else if (!/^Sitemap:\s*https:\/\//m.test(robots)) siteErrors.push('в robots.txt нет адреса карты сайта')
 if (!sitemap) siteErrors.push('нет карты сайта sitemap-0.xml')
 const siteWarnings = []
-const icon = pages[0]?.icon
-if (!icon) siteErrors.push('в коде страниц нет ссылки на значок сайта')
-else if (!existsSync(join(dist, icon.replace(/^https?:\/\/[^/]+/, '')))) siteWarnings.push(`нет файла значка сайта ${icon}`)
+const icons = pages[0]?.icons ?? []
+if (!icons.length) siteErrors.push('в коде страниц нет ссылки на значок сайта')
+for (const icon of icons) {
+  if (!existsSync(join(dist, icon.replace(/^https?:\/\/[^/]+/, '')))) siteErrors.push(`нет файла значка сайта ${icon}`)
+}
 
 const checked = pages.filter((page) => !only || page.url.includes(only))
 let failed = 0
@@ -185,7 +187,7 @@ for (const page of checked) {
   errors.forEach((text) => console.log(`             — ${text}`))
   warnings.forEach((text) => console.log(`             · предупреждение: ${text}`))
 }
-console.log(`\nСайт: ${siteErrors.length ? siteErrors.join('; ') : 'ошибок нет: robots.txt, карта сайта и ссылка на значок на месте'}`)
+console.log(`\nСайт: ${siteErrors.length ? siteErrors.join('; ') : 'ошибок нет: robots.txt, карта сайта и значок на месте'}`)
 siteWarnings.forEach((text) => console.log(`Сайт, предупреждение: ${text}`))
 console.log(`Страниц проверено: ${checked.length}, не пройдено: ${failed}, с предупреждениями: ${warned}`)
 process.exit(failed || siteErrors.length ? 1 : 0)

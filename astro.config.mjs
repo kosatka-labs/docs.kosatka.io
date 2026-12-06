@@ -39,8 +39,8 @@ export default defineConfig({
         './src/styles/pagination.css',
         './src/styles/header.css',
       ],
-      // Сайт открыт для поисковиков. Закрыты только страницы-заглушки: запрет стоит в шапке самой страницы (поле head)
-      // и снимается, когда страница написана. Страница с запретом в карту сайта не попадает — scripts/sitemap.mjs.
+      // Сайт открыт для поисковиков целиком. Если страницу нужно закрыть, запрет ставят в её шапке: поле head, метатег robots со словом noindex.
+      // Страница с запретом в карту сайта не попадает — scripts/sitemap.mjs.
       head: [
         // Карта сайта — один файл /sitemap.xml: его после сборки собирает scripts/sitemap.mjs. Без этой строки Starlight ссылается на /sitemap-index.xml.
         { tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap.xml' } },

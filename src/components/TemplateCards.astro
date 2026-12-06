@@ -57,8 +57,8 @@ const cards = Object.values(templates).map((template) => ({
   .template-card {
     margin: 0;
     padding: 1.25rem;
-    /* Рамка — той же линией, что между строками: в тёмной теме рамка «Предыдущей» и «Следующей» на фоне страницы не видна. */
-    border: 1px solid var(--sl-color-hairline);
+    /* Рамка — та же, что у «Предыдущей» и «Следующей». */
+    border: 1px solid var(--kosatka-card-line);
     border-radius: var(--kosatka-radius);
   }
   .template-card h2 {

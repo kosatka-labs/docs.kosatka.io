@@ -1,20 +1,67 @@
-/* Скругление углов, как в дизайн-системе GitHub (Primer):
-   6 px — кнопки, поля, метки, окна, подложки и снимки секций;
-   4 px — элемент внутри подложки с отступом (выбранная вкладка шаблона), строки бокового меню и клавиша ⌘K.
+/* Скругление углов:
+   12 px — кнопки, строки бокового меню, «Предыдущая» и «Следующая», «На этой странице», подложка вкладок шаблонов,
+           результаты и кнопки в окне поиска;
+   9 px — элемент внутри подложки с отступом 3 px (выбранная вкладка шаблона);
+   16 px — снимки секций и поле в окне поиска;
+   20 px — окно поиска;
+   капсула — поле поиска в шапке;
+   1 px — на время фокуса с клавиатуры у элементов с прямыми углами: обводка фокуса повторяет углы элемента,
+          и с этим значением её внешний угол скруглён на 4 px.
    Стили Starlight и Pagefind лежат в слоях каскада, поэтому правила этого файла перекрывают их без повышения веса селектора. */
 :root {
-  --kosatka-radius: 0.375rem;
-  --kosatka-radius-inner: 0.25rem;
-  /* Поле и кнопки внутри окна поиска. */
+  --kosatka-radius: 0.75rem;
+  --kosatka-radius-inner: 0.5625rem;
+  --kosatka-radius-media: 1rem;
+  --kosatka-radius-window: 1.25rem;
+  --kosatka-radius-focus: 0.0625rem;
+  /* Кнопки внутри окна поиска. */
   --pagefind-ui-border-radius: var(--kosatka-radius);
 }
 
-/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, круглая кнопка меню на телефоне, остальные — 8 px. */
+/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, круглая кнопка меню на телефоне, остальные — 4 и 8 px. */
 .sl-link-button,
 .sl-menu-button,
-site-search button[data-open-modal],
-site-search dialog,
 .pagination-links a,
+.sidebar-content .top-level a,
 mobile-starlight-toc .toggle {
+  border-radius: var(--kosatka-radius);
+}
+
+site-search button[data-open-modal] {
+  border-radius: 999rem;
+}
+
+/* Окно поиска. */
+site-search dialog {
+  border-radius: var(--kosatka-radius-window);
+}
+/* Поле в окне поиска. */
+#starlight__search .pagefind-ui__search-input {
+  border-radius: var(--kosatka-radius-media);
+}
+
+/* Строки результатов в окне поиска: каждая скруглена целиком. */
+#starlight__search .pagefind-ui__result-inner > * {
+  border-radius: var(--kosatka-radius);
+}
+
+/* Кнопки в окне поиска: очистить поле и «Загрузить ещё». Правило стоит здесь, чтобы под фокусом скругление не менялось. */
+#starlight__search .pagefind-ui__search-clear,
+#starlight__search .pagefind-ui__button {
+  border-radius: var(--kosatka-radius);
+}
+
+/* Обводка фокуса с клавиатуры повторяет углы элемента.
+   У ссылок в тексте, названия сайта в шапке, значка ссылки у заголовка углы прямые — на время фокуса они слегка скругляются.
+   Правило целиком стоит в :where и веса не имеет: любое скругление, заданное в этом файле, остаётся прежним и под фокусом. */
+:where(:focus-visible) {
+  border-radius: var(--kosatka-radius-focus);
+}
+/* Строка оглавления: в покое углы прямые, чтобы линия слева шла ровно. */
+starlight-toc a:focus-visible {
+  border-radius: var(--kosatka-radius-focus);
+}
+/* Название группы в боковом меню — того же скругления, что строки меню и кнопки. */
+.sidebar-content summary {
   border-radius: var(--kosatka-radius);
 }

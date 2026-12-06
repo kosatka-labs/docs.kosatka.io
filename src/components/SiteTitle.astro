@@ -25,7 +25,8 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
   .site-title {
     display: flex;
     align-items: center;
-    color: var(--sl-color-text-accent);
+    /* Надпись цвета акцента, одного в обеих темах. */
+    color: var(--kosatka-accent);
     text-decoration: none;
   }
   /* Высота рисунка — по косатке: 2.25rem. Буквы при этом остаются высотой 1.25rem. */
@@ -33,10 +34,5 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
     display: block;
     width: auto;
     height: 2.25rem;
-  }
-  /* Тёмно-синее тело косатки на тёмной шапке почти сливается с фоном, поэтому в тёмной теме оно светлее.
-     Цвет светлой темы записан в самом файле рисунка. */
-  :global([data-theme='dark']) .mark :global(.kosatka-body) {
-    fill: #3d41b8;
   }
 </style>

@@ -39,7 +39,7 @@ site-search button[data-open-modal] {
   border-radius: var(--kosatka-radius-media);
 }
 
-/* Карточки результатов в окне поиска. */
-#starlight__search {
-  --sl-search-corners: var(--kosatka-radius);
+/* Строки результатов в окне поиска: каждая скруглена целиком. */
+#starlight__search .pagefind-ui__result-inner > * {
+  border-radius: var(--kosatka-radius);
 }

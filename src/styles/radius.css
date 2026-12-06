@@ -4,13 +4,16 @@
    9 px — элемент внутри подложки с отступом 3 px (выбранная вкладка шаблона);
    16 px — снимки секций и поле в окне поиска;
    20 px — окно поиска;
-   капсула — поле поиска в шапке.
+   капсула — поле поиска в шапке;
+   1 px — на время фокуса с клавиатуры у элементов с прямыми углами: обводка фокуса повторяет углы элемента,
+          и с этим значением её внешний угол скруглён на 4 px.
    Стили Starlight и Pagefind лежат в слоях каскада, поэтому правила этого файла перекрывают их без повышения веса селектора. */
 :root {
   --kosatka-radius: 0.75rem;
   --kosatka-radius-inner: 0.5625rem;
   --kosatka-radius-media: 1rem;
   --kosatka-radius-window: 1.25rem;
+  --kosatka-radius-focus: 0.0625rem;
   /* Кнопки внутри окна поиска. */
   --pagefind-ui-border-radius: var(--kosatka-radius);
 }
@@ -41,5 +44,27 @@ site-search button[data-open-modal] {
 
 /* Строки результатов в окне поиска: каждая скруглена целиком. */
 #starlight__search .pagefind-ui__result-inner > * {
+  border-radius: var(--kosatka-radius);
+}
+
+/* Кнопки в окне поиска: очистить поле и «Загрузить ещё». Правило стоит здесь, чтобы под фокусом скругление не менялось. */
+#starlight__search .pagefind-ui__search-clear,
+#starlight__search .pagefind-ui__button {
+  border-radius: var(--kosatka-radius);
+}
+
+/* Обводка фокуса с клавиатуры повторяет углы элемента.
+   У ссылок в тексте, названия сайта в шапке, значка ссылки у заголовка углы прямые — на время фокуса они слегка скругляются.
+   Правило целиком стоит в :where и веса не имеет: любое скругление, заданное в этом файле, остаётся прежним и под фокусом. */
+:where(:focus-visible) {
+  border-radius: var(--kosatka-radius-focus);
+}
+/* Строка оглавления: в покое углы прямые, чтобы линия слева шла ровно. */
+starlight-toc a:focus-visible {
+  border-radius: var(--kosatka-radius-focus);
+}
+/* Название группы в боковом меню и выбор темы в шапке — того же скругления, что строки меню и кнопки. */
+.sidebar-content summary,
+starlight-theme-select select {
   border-radius: var(--kosatka-radius);
 }

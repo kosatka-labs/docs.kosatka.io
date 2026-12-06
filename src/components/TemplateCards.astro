@@ -1,0 +1,108 @@
+---
+// Карточки шаблонов на главной. В карточке: название — ссылка на страницу шаблона, строки разделов документации
+// с числом задач продаж, числом секций и версией, кнопка в демо-магазин.
+// Числа, версия и адреса — из src/data/templates.mjs: карточка меняется вместе с данными шаблона.
+import { templates } from '../data/templates.mjs'
+import DemoButton from './DemoButton.astro'
+
+// Якорь раздела «Задачи продаж» на странице шаблона: Starlight собирает его из заголовка раздела.
+const TASKS_ANCHOR = 'задачи-продаж'
+
+const cards = Object.values(templates).map((template) => ({
+  id: `template-${template.slug}`,
+  title: `Шаблон «${template.name}»`,
+  href: `/${template.slug}/`,
+  rows: [
+    { label: 'Задачи продаж', href: `/${template.slug}/#${TASKS_ANCHOR}`, value: String(template.tasks.length) },
+    { label: 'Секции', href: `/${template.slug}/sections/`, value: String(template.sections.length) },
+    { label: 'История изменений', href: `/${template.slug}/changelog/`, value: `Версия ${template.version}` },
+  ],
+  // Первая страница в списке — адрес демо-магазина без пути.
+  demoUrl: template.demoPages[0].url,
+}))
+---
+
+<div class="template-cards">
+  {
+    cards.map((card) => (
+      <section class="template-card" aria-labelledby={card.id}>
+        <h2 id={card.id}>
+          <a href={card.href}>{card.title}</a>
+        </h2>
+        <ul class="template-card__rows">
+          {card.rows.map((row) => (
+            <li>
+              <a href={row.href}>{row.label}</a>{' '}
+              <span>{row.value}</span>
+            </li>
+          ))}
+        </ul>
+        {/* Обёртка button-row — из buttons.css: у кнопки с рамкой цвет рамки берётся у родителя, а не у карточки. */}
+        <div class="button-row">
+          <DemoButton href={card.demoUrl} variant="secondary">
+            Демо-магазин
+          </DemoButton>
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  /* Отступы заданы у каждого элемента: Starlight ставит между соседними элементами текста страницы 1rem. */
+  .template-cards {
+    display: grid;
+    gap: 1rem;
+  }
+  .template-card {
+    margin: 0;
+    padding: 1.25rem;
+    /* Рамка — той же линией, что между строками: в тёмной теме рамка «Предыдущей» и «Следующей» на фоне страницы не видна. */
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: var(--kosatka-radius);
+  }
+  .template-card h2 {
+    margin: 0;
+    font-size: var(--sl-text-h3);
+    line-height: var(--sl-line-height-headings);
+  }
+  /* Строки — как в списке задач продаж на странице шаблона: название — ссылка, справа — число. */
+  .template-card__rows {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--sl-color-hairline);
+  }
+  .template-card__rows li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .template-card__rows a {
+    font-weight: 600;
+    line-height: var(--sl-line-height-headings);
+    text-underline-offset: 0.25em;
+  }
+  .template-card__rows span {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+    white-space: nowrap;
+  }
+  .template-card .button-row {
+    margin: 1.25rem 0 0;
+  }
+  @media (min-width: 50rem) {
+    .template-cards {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .template-card {
+      padding: 1.5rem;
+    }
+  }
+</style>

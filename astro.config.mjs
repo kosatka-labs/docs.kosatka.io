@@ -29,6 +29,7 @@ export default defineConfig({
     starlight({
       title: 'Шаблоны «Косатки»',
       customCss: [
+        './src/styles/colors.css',
         './src/styles/radius.css',
         './src/styles/screenshots.css',
         './src/styles/tasks.css',

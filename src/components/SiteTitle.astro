@@ -25,7 +25,8 @@ const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute
   .site-title {
     display: flex;
     align-items: center;
-    color: var(--sl-color-text-accent);
+    /* Надпись — рисунок, а не текст: она того же оранжевого, что и заливка кнопок. Контраст с фоном — 3,2 в светлой теме и 4,5 в тёмной. */
+    color: var(--kosatka-accent);
     text-decoration: none;
   }
   /* Высота рисунка — по косатке: 2.25rem. Буквы при этом остаются высотой 1.25rem. */

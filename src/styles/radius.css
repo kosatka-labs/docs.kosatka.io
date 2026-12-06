@@ -1,20 +1,38 @@
-/* Скругление углов, как в дизайн-системе GitHub (Primer):
-   6 px — кнопки, поля, метки, окна, подложки и снимки секций;
-   4 px — элемент внутри подложки с отступом (выбранная вкладка шаблона), строки бокового меню и клавиша ⌘K.
+/* Скругление углов:
+   12 px — кнопки, строки бокового меню, «Предыдущая» и «Следующая», «На этой странице», подложка вкладок шаблонов;
+   9 px — элемент внутри подложки с отступом 3 px (выбранная вкладка шаблона);
+   16 px — снимки секций и окно поиска;
+   капсула — поле поиска в шапке.
    Стили Starlight и Pagefind лежат в слоях каскада, поэтому правила этого файла перекрывают их без повышения веса селектора. */
 :root {
-  --kosatka-radius: 0.375rem;
-  --kosatka-radius-inner: 0.25rem;
+  --kosatka-radius: 0.75rem;
+  --kosatka-radius-inner: 0.5625rem;
+  --kosatka-radius-media: 1rem;
   /* Поле и кнопки внутри окна поиска. */
   --pagefind-ui-border-radius: var(--kosatka-radius);
 }
 
-/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, круглая кнопка меню на телефоне, остальные — 8 px. */
+/* Элементы Starlight со своим скруглением: кнопки в форме капсулы, круглая кнопка меню на телефоне, остальные — 4 и 8 px. */
 .sl-link-button,
 .sl-menu-button,
-site-search button[data-open-modal],
-site-search dialog,
 .pagination-links a,
+.sidebar-content .top-level a,
 mobile-starlight-toc .toggle {
   border-radius: var(--kosatka-radius);
+}
+
+site-search button[data-open-modal] {
+  border-radius: 999rem;
+}
+
+/* На телефоне окно поиска занимает весь экран, углы у него прямые. */
+@media (min-width: 50rem) {
+  site-search dialog {
+    border-radius: var(--kosatka-radius-media);
+  }
+}
+
+/* Карточки результатов в окне поиска. */
+#starlight__search {
+  --sl-search-corners: var(--kosatka-radius);
 }

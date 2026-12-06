@@ -34,6 +34,7 @@ export default defineConfig({
         './src/styles/tasks.css',
         './src/styles/buttons.css',
         './src/styles/changelog.css',
+        './src/styles/pagination.css',
       ],
       // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
       // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.

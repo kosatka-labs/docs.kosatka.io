@@ -3,6 +3,8 @@
 // Зависимостей нет: читает готовый HTML из папки сборки. Код выхода 1, если есть ошибки; предупреждения код не меняют.
 // Общей картинки сайта для ссылок пока нет: это предупреждение, а не ошибка.
 // Пока на месте описания секции стоит заглушка, описания для выдачи нет — тоже предупреждение.
+// Карта сайта — один файл sitemap.xml (его собирает scripts/sitemap.mjs). Открытая страница обязана в ней быть,
+// страница с запретом индексации (метатег robots со словом noindex) — не должна; о запрете говорит предупреждение.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
@@ -65,6 +67,8 @@ function parse(file) {
     title: decode((headHtml.match(/<title>([\s\S]*?)<\/title>/i) ?? [])[1] ?? '').trim(),
     meta,
     canonical: links.find((link) => link.rel === 'canonical')?.href,
+    sitemapLink: links.find((link) => link.rel === 'sitemap')?.href,
+    closed: /noindex/i.test(meta.robots ?? ''),
     icons: links.filter((link) => /icon/.test(link.rel ?? '')).map((link) => link.href),
     jsonLd,
     h1: (source.match(/<h1\b/gi) ?? []).length,
@@ -75,7 +79,8 @@ function parse(file) {
   }
 }
 
-const sitemap = ['sitemap-0.xml'].map((name) => join(dist, name)).filter(existsSync).map((file) => readFileSync(file, 'utf8')).join('')
+const SITEMAP = 'sitemap.xml'
+const sitemap = existsSync(join(dist, SITEMAP)) ? readFileSync(join(dist, SITEMAP), 'utf8') : ''
 const robots = existsSync(join(dist, 'robots.txt')) ? readFileSync(join(dist, 'robots.txt'), 'utf8') : null
 
 const pages = walk(dist)
@@ -122,7 +127,11 @@ function check(page) {
 
   if (!page.canonical) fail('нет канонического адреса')
   else if (meta['og:url'] !== page.canonical) fail('og:url не совпадает с каноническим адресом')
-  if (page.canonical && !sitemap.includes(`<loc>${page.canonical}</loc>`)) fail('страницы нет в карте сайта')
+  const listed = page.canonical ? sitemap.includes(`<loc>${page.canonical}</loc>`) : false
+  if (page.closed) {
+    warn('страница закрыта от индексации (метатег robots: noindex)')
+    if (listed) fail('страница закрыта от индексации, но стоит в карте сайта')
+  } else if (page.canonical && !listed) fail('страницы нет в карте сайта')
 
   for (const key of ['og:title', 'og:description', 'og:site_name']) {
     // Текст ссылки берётся из описания: у страницы с заглушкой о нём уже сказано предупреждением.
@@ -167,8 +176,22 @@ function check(page) {
 
 const siteErrors = []
 if (robots === null) siteErrors.push('нет robots.txt')
-else if (!/^Sitemap:\s*https:\/\//m.test(robots)) siteErrors.push('в robots.txt нет адреса карты сайта')
-if (!sitemap) siteErrors.push('нет карты сайта sitemap-0.xml')
+else {
+  // Адрес карты в robots.txt — тот же сайт, что в канонических адресах страниц, и файл sitemap.xml.
+  const origin = pages.find((page) => page.canonical) ? new URL(pages.find((page) => page.canonical).canonical).origin : ''
+  const line = (robots.match(/^Sitemap:\s*(\S+)\s*$/m) ?? [])[1]
+  if (!line) siteErrors.push('в robots.txt нет адреса карты сайта')
+  else if (line !== `${origin}/${SITEMAP}`) siteErrors.push(`в robots.txt адрес карты сайта ${line}, нужен ${origin}/${SITEMAP}`)
+}
+if (!sitemap) siteErrors.push(`нет карты сайта ${SITEMAP}: её собирает scripts/sitemap.mjs после сборки`)
+for (const name of readdirSync(dist).filter((name) => /^sitemap-.*\.xml$/.test(name))) siteErrors.push(`в сборке остался файл ${name}: карта сайта — один ${SITEMAP}`)
+if (/<loc>[^<]*\/404\/?<\/loc>/.test(sitemap)) siteErrors.push('в карте сайта стоит страница 404')
+for (const page of pages) {
+  if (page.sitemapLink !== `/${SITEMAP}`) {
+    siteErrors.push(`в коде страницы ${page.url} ссылка на карту сайта ${page.sitemapLink ?? 'не стоит'}, нужна /${SITEMAP}`)
+    break
+  }
+}
 const siteWarnings = []
 const icons = pages[0]?.icons ?? []
 if (!icons.length) siteErrors.push('в коде страниц нет ссылки на значок сайта')

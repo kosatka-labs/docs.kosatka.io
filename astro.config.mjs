@@ -39,10 +39,11 @@ export default defineConfig({
         './src/styles/pagination.css',
         './src/styles/header.css',
       ],
-      // Сайт закрыт от поисковиков, пока на нём стоят страницы-заглушки. Эту строку снимают, когда общие страницы написаны.
-      // robots.txt сайт не закрывает: поисковик должен дойти до страницы, чтобы увидеть этот запрет.
+      // Сайт открыт для поисковиков. Закрыты только страницы-заглушки: запрет стоит в шапке самой страницы (поле head)
+      // и снимается, когда страница написана. Страница с запретом в карту сайта не попадает — scripts/sitemap.mjs.
       head: [
-        { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+        // Карта сайта — один файл /sitemap.xml: его после сборки собирает scripts/sitemap.mjs. Без этой строки Starlight ссылается на /sitemap-index.xml.
+        { tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap.xml' } },
         // Значок сайта: Starlight сам ставит ссылку на /favicon.svg. Эта строка — запасной ICO для Safari, как советует документация Starlight.
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
         // Счётчик Яндекс Метрики. Запасная картинка для браузеров без JavaScript — в src/components/SkipLink.astro.

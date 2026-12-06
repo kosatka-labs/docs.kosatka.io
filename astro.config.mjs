@@ -2,6 +2,7 @@ import starlight from '@astrojs/starlight'
 import { defineConfig } from 'astro/config'
 import starlightSidebarTopics from 'starlight-sidebar-topics'
 import { existsSync } from 'node:fs'
+import { metrikaScript } from './src/data/metrika.mjs'
 import { templates } from './src/data/templates.mjs'
 
 /**
@@ -43,6 +44,8 @@ export default defineConfig({
         { tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
         // Значок сайта: Starlight сам ставит ссылку на /favicon.svg. Эта строка — запасной ICO для Safari, как советует документация Starlight.
         { tag: 'link', attrs: { rel: 'icon', href: '/favicon.ico', sizes: '32x32' } },
+        // Счётчик Яндекс Метрики. Запасная картинка для браузеров без JavaScript — в src/components/SkipLink.astro.
+        { tag: 'script', content: metrikaScript },
       ],
       // Заголовок окна, текст и картинка для ссылок, навигационная цепочка — в src/routeData.ts.
       routeMiddleware: './src/routeData.ts',
@@ -51,6 +54,8 @@ export default defineConfig({
         Sidebar: './src/components/Sidebar.astro',
         // Шапка: на месте названия сайта — надпись DOCS. Само название остаётся в поле title выше.
         SiteTitle: './src/components/SiteTitle.astro',
+        // Ссылка «Перейти к содержимому»: следом за ней стоит запасная картинка счётчика Яндекс Метрики.
+        SkipLink: './src/components/SkipLink.astro',
       },
       locales: {
         root: { label: 'Русский', lang: 'ru' },

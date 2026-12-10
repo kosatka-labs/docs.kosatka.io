@@ -9,7 +9,7 @@ import { demoPages } from '../../../data/aura-demo.mjs'
 import { sections, version } from '../../../data/aura-sections.mjs'
 import { countSections } from '../../../data/templates.mjs'
 
-{/* Неразрывные пробелы: «Яндекс КИТ», «Версия 2.0.0» и «47 секций» не рвутся на телефоне. Видимый текст строки тот же. */}
+{/* Неразрывные пробелы: «Яндекс КИТ», номер версии и число секций не рвутся на телефоне. Видимый текст строки тот же. */}
 
 <p>Шаблон для магазина на Яндекс&nbsp;КИТ · Версия&nbsp;{version} · {countSections(sections.length).replace(' ', ' ')}</p>
 

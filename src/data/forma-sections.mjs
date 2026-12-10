@@ -3,7 +3,7 @@
 // Страница секции появляется отдельно, файлом в src/content/docs/forma/sections/: тогда строка секции в списке становится ссылкой.
 
 /** Последняя выпущенная версия шаблона «Форма». По ней сверены секции ниже. */
-export const version = '1.1.0'
+export const version = '1.1.1'
 
 export const sections = [
   { slug: 'article-carousel', title: 'Карусель статей' },

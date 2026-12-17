@@ -3,7 +3,7 @@
 // Страница секции появляется отдельно, файлом в src/content/docs/aura/sections/: тогда строка секции в списке становится ссылкой.
 
 /** Последняя выпущенная версия шаблона «Аура». По ней сверены секции ниже. */
-export const version = '2.0.0'
+export const version = '3.0.0'
 
 export const sections = [
   { slug: 'accented-section-heading', title: 'Акцентный заголовок' },
@@ -12,11 +12,11 @@ export const sections = [
   { slug: 'brands-marquee', title: 'Бегущая лента брендов' },
   { slug: 'bundle-builder', title: 'Конструктор наборов' },
   { slug: 'buy-together', title: 'Комплект товаров' },
+  { slug: 'catalog', title: 'Каталог' },
   { slug: 'collection-color-links', title: 'Цветные ссылки на коллекции' },
   { slug: 'collection-photo-cards', title: 'Карточки коллекций' },
   { slug: 'collection-products-with-promo', title: 'Товары коллекции с промо-баннером' },
   { slug: 'collection-split-hero', title: 'Главный баннер коллекции' },
-  { slug: 'collections-all', title: 'Список всех коллекций' },
   { slug: 'faq-accordion', title: 'Вопросы и ответы' },
   { slug: 'faq-image-accordion', title: 'Вопросы и ответы с изображением' },
   { slug: 'favourites-product-list', title: 'Избранные товары' },
@@ -30,7 +30,6 @@ export const sections = [
   { slug: 'hero-dynamic-logo', title: 'Видеобаннер с логотипом' },
   { slug: 'hero-scrolling-title', title: 'Баннер с бегущим заголовком' },
   { slug: 'image-marquee', title: 'Бегущая лента изображений' },
-  { slug: 'media-cards-slider', title: 'Слайдер карточек с медиа' },
   { slug: 'media-with-text', title: 'Сплит-баннер с медиа' },
   { slug: 'media-with-text-features', title: 'Сплит-баннер с иконками' },
   { slug: 'metrics-banner', title: 'Инфоблок с метриками' },

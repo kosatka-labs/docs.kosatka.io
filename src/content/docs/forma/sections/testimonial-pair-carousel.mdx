@@ -1,15 +1,17 @@
 ---
 title: "Карусель отзывов в две колонки"
 description: "Секция показывает отзывы покупателей каруселью: на компьютере по два рядом, на телефоне по одному. В отзыве — оценка от 1 до 5, текст, имя автора с подписью и, если загружено, фото."
-linkImage: ../../../../assets/testimonial-pair-carousel/desktop.png
+linkImage: ../../../../assets/testimonial-pair-carousel/desktop-frame.png
 linkImageAlt: "Секция «Карусель отзывов в две колонки» шаблона «Форма» на компьютере"
+linkVideo: forma/testimonial-pair-carousel-desktop
+linkVideoAlt: "Секция «Карусель отзывов в две колонки» шаблона «Форма» на компьютере: покупатель нажимает на правую стрелку — появляется следующая пара отзывов; после нажатия на левую стрелку возвращается первая пара"
 demoUrl: "https://forma.themes.kosatka.agency/testimonial-carousel"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/testimonial-pair-carousel/desktop.png'
-import phone from '../../../../assets/testimonial-pair-carousel/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/testimonial-pair-carousel/desktop-frame.png'
+import phone from '../../../../assets/testimonial-pair-carousel/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/testimonial-pair-carousel/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Карусель отзывов в две колонки» шаблона «Форма» на компьютере: под заголовком два отзыва рядом" />
-  <figcaption>Отзывы стоят по два в ряд. В списке их больше двух, поэтому справа от заголовка появились стрелки, а у правого края виден следующий отзыв. В отзывы загрузили фото авторов, вписали имена и подписи под ними.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Карусель отзывов в две колонки» шаблона «Форма» на компьютере: под заголовком два отзыва рядом"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Отзывы стоят по два в ряд. В списке их больше двух, поэтому справа от заголовка появились стрелки, а у правого края виден следующий отзыв. В отзывы загрузили фото авторов, вписали имена и подписи под ними. В видео покупатель нажимает на правую стрелку — появляется следующая пара отзывов. После нажатия на левую стрелку возвращается первая пара.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Карусель отзывов в две колонки» на демовитрине" poster="/media/forma/testimonial-pair-carousel-poster.png" width="688" height="338" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/testimonial-pair-carousel.webm" type="video/webm" />
-    <source src="/media/forma/testimonial-pair-carousel.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Отзывы сдвигаются влево. Вместе с текстом перемещаются имена и фотографии авторов.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Карусель отзывов в две колонки» шаблона «Форма» на телефоне: под заголовком один отзыв" />
-  <figcaption>Та же секция на телефоне. Отзывы стоят по одному, у правого края виден следующий. Стрелок нет: отзывы листают пальцем.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Карусель отзывов в две колонки» шаблона «Форма» на телефоне: под заголовком один отзыв"
+  video="forma/testimonial-pair-carousel-phone"
+  videoAlt="Секция «Карусель отзывов в две колонки» шаблона «Форма» на телефоне: покупатель листает пальцем ко второму отзыву и обратно к первому"
+>
+  Та же секция на телефоне. Отзывы стоят по одному, у правого края виден следующий. Стрелок нет: отзывы листают пальцем. В видео покупатель листает пальцем ко второму отзыву, затем обратно к первому.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

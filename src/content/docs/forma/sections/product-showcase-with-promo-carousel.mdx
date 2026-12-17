@@ -1,16 +1,18 @@
 ---
 title: "Подборка товаров с промокаруселью"
 description: "Секция показывает подборку от 1 до 12 товаров и карусель до трёх фото, которые сменяются сами, по умолчанию раз в три секунды."
-linkImage: ../../../../assets/product-showcase-with-promo-carousel/desktop-product.png
+linkImage: ../../../../assets/product-showcase-with-promo-carousel/desktop-product-frame.png
 linkImageAlt: "Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере"
+linkVideo: forma/product-showcase-with-promo-carousel-desktop-product
+linkVideoAlt: "Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: три фото справа сами сменяются по очереди, карточка товара слева остаётся на месте"
 demoUrl: "https://forma.themes.kosatka.agency/product-showcase-with-promo-carousel"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktopProduct from '../../../../assets/product-showcase-with-promo-carousel/desktop-product.png'
-import desktopCollection from '../../../../assets/product-showcase-with-promo-carousel/desktop-collection.png'
-import phoneProduct from '../../../../assets/product-showcase-with-promo-carousel/phone-product.png'
+import Shot from '../../../../components/Shot.astro'
+import desktopProduct from '../../../../assets/product-showcase-with-promo-carousel/desktop-product-frame.png'
+import desktopCollection from '../../../../assets/product-showcase-with-promo-carousel/desktop-collection-frame.png'
+import phoneProduct from '../../../../assets/product-showcase-with-promo-carousel/phone-product-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -24,28 +26,34 @@ import phoneProduct from '../../../../assets/product-showcase-with-promo-carouse
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktopProduct} width={1600} alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: товар слева, карусель фото справа" />
-  <figcaption>Товар с баннерами. «Количество товаров» — 1: товар стоит слева от карусели из трёх фото; у неё есть счётчик «01 / 03» и стрелки. Задана «Ссылка кнопки промо-блока», поэтому на фото появилась кнопка «Смотреть все». Включена «Белая рамка вокруг карточек»: карусель стоит с отступом от краёв.</figcaption>
-</figure>
+<Shot
+  image={desktopProduct}
+  alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: товар слева, карусель фото справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Товар с баннерами. «Количество товаров» — 1: товар стоит слева от карусели из трёх фото; у неё есть счётчик «01 / 03» и стрелки. Задана «Ссылка кнопки промо-блока», поэтому на фото появилась кнопка «Смотреть все». Включена «Белая рамка вокруг карточек»: карусель стоит с отступом от краёв. В видео фото справа сами сменяются по очереди, после третьего снова показывается первое. Карточка товара слева остаётся на месте.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Подборка товаров с промокаруселью» на демовитрине" poster="/media/forma/product-showcase-with-promo-carousel-poster.png" width="688" height="312" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/product-showcase-with-promo-carousel.webm" type="video/webm" />
-    <source src="/media/forma/product-showcase-with-promo-carousel.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Справа сменяются фотографии, а карточка товара слева остаётся на месте.</figcaption>
-</figure>
+<Shot
+  image={desktopCollection}
+  alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: товар рядом с фото, ниже ряд товаров"
+  video="forma/product-showcase-with-promo-carousel-desktop-collection"
+  videoAlt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: фото рядом с первым товаром сами сменяются по очереди, товары остаются на месте"
+>
+  Подборка с каруселью товаров. В отличие от первого варианта, «Количество товаров» больше 1: первый товар стоит слева от фото, остальные — в ряд под ними, у правого края виден следующий. «Белая рамка вокруг карточек» выключена, поэтому фото доходит до краёв. «Ссылка кнопки промо-блока» не задана — кнопки на фото нет. В видео фото сами сменяются по очереди, после третьего снова показывается первое. Товары остаются на месте.
+</Shot>
 
-<figure class="shot">
-  <Image src={desktopCollection} width={1600} alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на компьютере: товар рядом с фото, ниже ряд товаров" />
-  <figcaption>Подборка с каруселью товаров. В отличие от первого варианта, «Количество товаров» больше 1: первый товар стоит слева от фото, остальные — в ряд под ними, у правого края виден следующий. «Белая рамка вокруг карточек» выключена, поэтому фото доходит до краёв. «Ссылка кнопки промо-блока» не задана — кнопки на фото нет.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phoneProduct} width={750} alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на телефоне: карусель фото над карточкой товара" />
-  <figcaption>Товар с баннерами на телефоне. Карусель фото стоит над товаром, подзаголовок — под заголовком. Стрелок нет, внизу фото — кнопка «Смотреть все» и счётчик «01 / 03».</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phoneProduct}
+  alt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на телефоне: карусель фото над карточкой товара"
+  video="forma/product-showcase-with-promo-carousel-phone-product"
+  videoAlt="Секция «Подборка товаров с промокаруселью» шаблона «Форма» на телефоне: фото над товаром сами сменяются по очереди"
+>
+  Товар с баннерами на телефоне. Карусель фото стоит над товаром, подзаголовок — под заголовком. Стрелок нет, внизу фото — кнопка «Смотреть все» и счётчик «01 / 03». В видео фото сами сменяются по очереди: счётчик показывает «02 / 03», затем «03 / 03». После третьего фото снова показывается первое.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

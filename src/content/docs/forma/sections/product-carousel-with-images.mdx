@@ -1,15 +1,17 @@
 ---
 title: "Карусель товаров со сменой изображений"
 description: "Секция нужна, чтобы показать до трёх товаров вместе с большим фото: например, новинки из раздела «Тинты и стики». В секцию загружается до трёх фото: когда покупатель листает товары, фото сменяется."
-linkImage: ../../../../assets/product-carousel-with-images/desktop.png
+linkImage: ../../../../assets/product-carousel-with-images/desktop-frame.png
 linkImageAlt: "Секция «Карусель товаров со сменой изображений» шаблона «Форма» на компьютере"
+linkVideo: forma/product-carousel-with-images-desktop
+linkVideoAlt: "Секция «Карусель товаров со сменой изображений» шаблона «Форма» на компьютере: покупатель нажимает на правую стрелку — сменяются товар справа и фото слева; после нажатия на левую стрелку возвращаются первые товар и фото"
 demoUrl: "https://forma.themes.kosatka.agency/product-carousel-with-images"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/product-carousel-with-images/desktop.png'
-import phone from '../../../../assets/product-carousel-with-images/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/product-carousel-with-images/desktop-frame.png'
+import phone from '../../../../assets/product-carousel-with-images/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/product-carousel-with-images/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Карусель товаров со сменой изображений» шаблона «Форма» на компьютере: фото с заголовком слева, товары справа" />
-  <figcaption>Карусель товаров с баннерами. Слева фото с заголовком «Новинка», подзаголовком «Стинки и тинты» и кнопкой «Смотреть всё». В настройке «Источник товаров» выбрали категорию: справа её первый товар, у края виден следующий. Товаров в карусели три, поэтому на фото стоит счётчик «01 / 03».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Карусель товаров со сменой изображений» шаблона «Форма» на компьютере: фото с заголовком слева, товары справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Карусель товаров с баннерами. Слева фото с заголовком «Новинка», подзаголовком «Стинки и тинты» и кнопкой «Смотреть всё». В настройке «Источник товаров» выбрали категорию: справа её первый товар, у края виден следующий. Товаров в карусели три, поэтому на фото стоит счётчик «01 / 03». В видео покупатель нажимает на правую стрелку — справа появляется второй товар, а фото слева сменяется. После нажатия на левую стрелку возвращаются первый товар и первое фото.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Карусель товаров со сменой изображений» на демовитрине" poster="/media/forma/product-carousel-with-images-poster.png" width="688" height="352" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/product-carousel-with-images.webm" type="video/webm" />
-    <source src="/media/forma/product-carousel-with-images.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Вместе с карточками товаров меняется фотография на большом баннере слева.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Карусель товаров со сменой изображений» шаблона «Форма» на телефоне: фото с заголовком над карточкой товара" />
-  <figcaption>Карусель товаров с баннерами на телефоне. Фото стоит над товарами во всю ширину, подзаголовок «Стинки и тинты» — под заголовком. Под фото первый товар, у правого края виден следующий. На фото остался счётчик «01 / 03», а стрелок нет: товары листают пальцем.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Карусель товаров со сменой изображений» шаблона «Форма» на телефоне: фото с заголовком над карточкой товара"
+  video="forma/product-carousel-with-images-phone"
+  videoAlt="Секция «Карусель товаров со сменой изображений» шаблона «Форма» на телефоне: покупатель листает пальцем ко второму товару и обратно к первому; вместе с товаром сменяется фото над ним"
+>
+  Карусель товаров с баннерами на телефоне. Фото стоит над товарами во всю ширину, подзаголовок «Стинки и тинты» — под заголовком. Под фото первый товар, у правого края виден следующий. На фото остался счётчик «01 / 03», а стрелок нет: товары листают пальцем. В видео покупатель листает пальцем ко второму товару — вместе с ним сменяется фото сверху. Затем покупатель листает обратно к первому.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

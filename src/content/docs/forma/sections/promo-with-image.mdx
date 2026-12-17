@@ -1,16 +1,18 @@
 ---
 title: Промоблок с изображением
 description: "Секция нужна для анонса: например, одного из брендов магазина или новой коллекции. В неё помещаются логотип, крупный заголовок, до трёх фото и вращающийся значок."
-linkImage: ../../../../assets/promo-with-image/desktop-slider.png
+linkImage: ../../../../assets/promo-with-image/desktop-slider-frame.png
 linkImageAlt: "Секция «Промоблок с изображением» шаблона «Форма» на компьютере"
+linkVideo: forma/promo-with-image-desktop-slider
+linkVideoAlt: "Секция «Промоблок с изображением» шаблона «Форма» на компьютере: покупатель дважды нажимает на правую стрелку — фото сменяется вторым и третьим, после двух нажатий на левую стрелку возвращается первое; всё это время вращается значок"
 demoUrl: "https://forma.themes.kosatka.agency/promo-with-image"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktopSlider from '../../../../assets/promo-with-image/desktop-slider.png'
-import desktopImageLeft from '../../../../assets/promo-with-image/desktop-image-left.png'
-import phoneSlider from '../../../../assets/promo-with-image/phone-slider.png'
+import Shot from '../../../../components/Shot.astro'
+import desktopSlider from '../../../../assets/promo-with-image/desktop-slider-frame.png'
+import desktopImageLeft from '../../../../assets/promo-with-image/desktop-image-left-frame.png'
+import phoneSlider from '../../../../assets/promo-with-image/phone-slider-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -24,28 +26,32 @@ import phoneSlider from '../../../../assets/promo-with-image/phone-slider.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktopSlider} width={1600} alt="Секция «Промоблок с изображением» шаблона «Форма» на компьютере: текст слева, фото справа" />
-  <figcaption>Промоблок со слайдером. В секцию загрузили логотип, значок и три фото, поэтому появились стрелки и счётчик «01 / 03». Фото стоит справа.</figcaption>
-</figure>
+<Shot
+  image={desktopSlider}
+  alt="Секция «Промоблок с изображением» шаблона «Форма» на компьютере: текст слева, фото справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Промоблок со слайдером. В секцию загрузили логотип, значок и три фото, поэтому появились стрелки и счётчик «01 / 03». Фото стоит справа. В видео вращается значок, а покупатель дважды нажимает на правую стрелку — фото сменяется вторым и третьим. После двух нажатий на левую стрелку возвращается первое фото.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Промоблок с изображением» на демовитрине" poster="/media/forma/promo-with-image-poster.png" width="688" height="318" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/promo-with-image.webm" type="video/webm" />
-    <source src="/media/forma/promo-with-image.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При перелистывании меняется фотография справа. Логотип и заголовок «Выбор визажистов» остаются слева.</figcaption>
-</figure>
+<Shot
+  image={desktopImageLeft}
+  alt="Секция «Промоблок с изображением» шаблона «Форма» на компьютере: фото слева, текст справа"
+  video="forma/promo-with-image-desktop-image-left"
+  videoAlt="Секция «Промоблок с изображением» шаблона «Форма» на компьютере: значок на краю фото делает полный оборот"
+>
+  Промоблок с фото слева. Включена настройка «Изображение слева». Логотипа нет, на его месте — надзаголовок «Новая коллекция». Фото одно, поэтому стрелок и счётчика нет. В видео значок делает полный оборот.
+</Shot>
 
-<figure class="shot">
-  <Image src={desktopImageLeft} width={1600} alt="Секция «Промоблок с изображением» шаблона «Форма» на компьютере: фото слева, текст справа" />
-  <figcaption>Промоблок с фото слева. Включена настройка «Изображение слева». Логотипа нет, на его месте — надзаголовок «Новая коллекция». Фото одно, поэтому стрелок и счётчика нет.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phoneSlider} width={750} alt="Секция «Промоблок с изображением» шаблона «Форма» на телефоне: текст над фото" />
-  <figcaption>Промоблок со слайдером на телефоне. Логотип, заголовок и кнопка стоят над фото.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phoneSlider}
+  alt="Секция «Промоблок с изображением» шаблона «Форма» на телефоне: текст над фото"
+>
+  Промоблок со слайдером на телефоне. Логотип, заголовок и кнопка стоят над фото.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

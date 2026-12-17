@@ -1,0 +1,164 @@
+---
+// Снимок секции с подписью. Если у снимка есть видео в том же кадре, над снимком стоит переключатель «Снимок — Видео».
+// Видео лежит в public/media: два файла с одним именем, .webm и .mp4. Кадр видео повторяет кадр снимка,
+// поэтому снимок служит заставкой: при переключении картинка не меняет размера и «оживает» на месте.
+// Видео без звука, идёт по кругу, загружается только после выбора «Видео» и стоит на паузе, пока кадра нет на экране.
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+  image: ImageMetadata
+  alt: string
+  // Ширина снимка в пикселях: 1600 — компьютер, 750 — телефон.
+  width?: number
+  phone?: boolean
+  // Путь к видео в public/media без расширения, например «forma/image-marquee-desktop».
+  video?: string
+  // Что происходит в видео: текст для программы чтения с экрана.
+  videoAlt?: string
+}
+
+const { image, alt, width = 1600, phone = false, video, videoAlt } = Astro.props
+if (video && !videoAlt) throw new Error(`У видео ${video} нет текста для программы чтения с экрана`)
+---
+
+<figure class:list={['shot', { 'shot--phone': phone }]}>
+  {
+    video ? (
+      <kosatka-shot class="not-content">
+        {/* Без скриптов переключатель скрыт: остаётся снимок. */}
+        <div class="shot__switch" role="group" aria-label="Что показать" hidden>
+          <button type="button" data-view="image" aria-pressed="true">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="2.25" />
+              <circle cx="5.5" cy="6.25" r="1.1" />
+              <path d="m2.5 11.5 3.25-3 2.5 2.25 2.25-2 3 2.75" />
+            </svg>
+            Снимок
+          </button>
+          <button type="button" data-view="video" aria-pressed="false">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M5 3.3v9.4a.6.6 0 0 0 .92.5l7.3-4.7a.6.6 0 0 0 0-1L5.92 2.8A.6.6 0 0 0 5 3.3Z" />
+            </svg>
+            Видео
+          </button>
+        </div>
+        <div class="shot__frame">
+          <Image src={image} width={width} alt={alt} />
+          <video muted loop playsinline preload="none" aria-label={videoAlt} tabindex="-1" hidden>
+            <source src={`/media/${video}.webm`} type="video/webm" />
+            <source src={`/media/${video}.mp4`} type="video/mp4" />
+          </video>
+          <button type="button" class="shot__pause" aria-label="Остановить видео" hidden>
+            <svg class="shot__pause-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M4.5 3h2v10h-2zM9.5 3h2v10h-2z" />
+            </svg>
+            <svg class="shot__play-icon" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="currentColor">
+              <path d="M5 3.3v9.4a.6.6 0 0 0 .92.5l7.3-4.7a.6.6 0 0 0 0-1L5.92 2.8A.6.6 0 0 0 5 3.3Z" />
+            </svg>
+          </button>
+          <span class="shot__progress" aria-hidden="true" hidden>
+            <span />
+          </span>
+        </div>
+      </kosatka-shot>
+    ) : (
+      <Image src={image} width={width} alt={alt} />
+    )
+  }
+  {Astro.slots.has('default') && <figcaption><slot /></figcaption>}
+</figure>
+
+<script>
+  // Один выбор на страницу: «Видео» у одного снимка включает видео у всех снимков страницы.
+  // Играет только то видео, чей кадр виден на экране.
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  class KosatkaShot extends HTMLElement {
+    #video: HTMLVideoElement
+    #pause: HTMLButtonElement
+    #progress: HTMLElement
+    #bar: HTMLElement
+    #buttons: HTMLButtonElement[]
+    #view: 'image' | 'video' = 'image'
+    #visible = false
+    // Читатель сам поставил видео на паузу. Если на устройстве отключена анимация, видео ждёт кнопки с самого начала.
+    #held = calm.matches
+    #frame = 0
+
+    constructor() {
+      super()
+      this.#video = this.querySelector('video')!
+      this.#pause = this.querySelector('.shot__pause')!
+      this.#progress = this.querySelector('.shot__progress')!
+      this.#bar = this.#progress.querySelector('span')!
+      this.#buttons = [...this.querySelectorAll<HTMLButtonElement>('.shot__switch button')]
+    }
+
+    connectedCallback() {
+      this.querySelector<HTMLElement>('.shot__switch')!.hidden = false
+      for (const button of this.#buttons) {
+        button.addEventListener('click', () => {
+          const view = button.dataset.view as 'image' | 'video'
+          document.querySelectorAll<KosatkaShot>('kosatka-shot').forEach((shot) => shot.show(view))
+        })
+      }
+      this.#pause.addEventListener('click', () => {
+        this.#held = !this.#video.paused
+        this.#sync()
+      })
+      this.#video.addEventListener('playing', () => {
+        this.dataset.live = ''
+        cancelAnimationFrame(this.#frame)
+        this.#tick()
+      })
+      this.#video.addEventListener('pause', () => cancelAnimationFrame(this.#frame))
+      // Браузер не смог взять ни один файл: возвращаемся к снимку.
+      // Ошибку первого файла не слушаем: после неё браузер берёт следующий.
+      this.querySelector('source:last-of-type')!.addEventListener('error', () => this.show('image'))
+      new IntersectionObserver(
+        ([entry]) => {
+          this.#visible = entry.isIntersecting
+          this.#sync()
+        },
+        { threshold: 0.25 },
+      ).observe(this)
+    }
+
+    show(view: 'image' | 'video') {
+      if (view === this.#view) return
+      this.#view = view
+      for (const button of this.#buttons) button.setAttribute('aria-pressed', String(button.dataset.view === view))
+      const video = view === 'video'
+      this.#video.hidden = !video
+      this.#pause.hidden = !video
+      this.#progress.hidden = !video
+      if (!video) {
+        delete this.dataset.live
+        this.#video.pause()
+        // Следующий показ начнётся с первого кадра: он совпадает со снимком.
+        if (this.#video.readyState > 0) this.#video.currentTime = 0
+        this.#bar.style.transform = 'scaleX(0)'
+        this.#held = calm.matches
+      }
+      this.#sync()
+    }
+
+    #sync() {
+      const play = this.#view === 'video' && this.#visible && !this.#held
+      if (play && this.#video.paused) this.#video.play().catch(() => {})
+      if (!play && !this.#video.paused) this.#video.pause()
+      const waiting = this.#view === 'video' && this.#held
+      this.toggleAttribute('data-held', waiting)
+      this.#pause.setAttribute('aria-label', waiting ? 'Запустить видео' : 'Остановить видео')
+    }
+
+    #tick() {
+      const { currentTime, duration } = this.#video
+      if (duration) this.#bar.style.transform = `scaleX(${currentTime / duration})`
+      this.#frame = requestAnimationFrame(() => this.#tick())
+    }
+  }
+
+  customElements.define('kosatka-shot', KosatkaShot)
+</script>

@@ -1,14 +1,17 @@
 ---
 title: "Цветные ссылки на коллекции"
 description: "Секция нужна для перехода в другие коллекции магазина: в демо-магазине — с главной страницы и со страницы коллекции."
-linkImage: ../../../../assets/aura/collection-color-links/desktop.png
+linkImage: ../../../../assets/aura/collection-color-links/desktop-frame.png
 linkImageAlt: "Секция «Цветные ссылки на коллекции» шаблона «Аура» на компьютере"
+linkVideo: aura/collection-color-links-desktop
+linkVideoAlt: "Секция «Цветные ссылки на коллекции» шаблона «Аура» на компьютере: курсор по очереди наводится на названия коллекций, рядом появляются изображения, фон меняет цвет"
 demoUrl: "https://aura.themes.kosatka.agency/demo/show-collections#collection-color-links"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/collection-color-links/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/collection-color-links/desktop-frame.png'
 import phone from '../../../../assets/aura/collection-color-links/phone.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -23,18 +26,14 @@ import phone from '../../../../assets/aura/collection-color-links/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Цветные ссылки на коллекции» шаблона «Аура» на компьютере: небольшой заголовок и четыре названия коллекций друг под другом крупным шрифтом" />
-  <figcaption>Небольшой заголовок по центру, под ним четыре названия коллекций друг под другом. Изображений на снимке нет: на компьютере они появляются рядом с названием при наведении курсора, и тогда фон секции принимает цвет из настройки «Цвет фона».</figcaption>
-</figure>
-
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Цветные ссылки на коллекции» на демовитрине" poster="/media/aura/collection-color-links-poster.png" width="688" height="238" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/collection-color-links.webm" type="video/webm" />
-    <source src="/media/aura/collection-color-links.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При наведении рядом с названием коллекции появляется миниатюра.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Цветные ссылки на коллекции» шаблона «Аура» на компьютере: небольшой заголовок и четыре названия коллекций друг под другом крупным шрифтом"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Небольшой заголовок по центру, под ним четыре названия коллекций друг под другом. Изображений на снимке нет: на компьютере они появляются рядом с названием при наведении курсора, и тогда фон секции принимает цвет из настройки «Цвет фона». В видео курсор по очереди наводится на четыре названия: справа от названия появляется изображение коллекции, фон секции меняет цвет.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phone} width={750} alt="Секция «Цветные ссылки на коллекции» шаблона «Аура» на телефоне: небольшой заголовок и четыре названия коллекций друг под другом, справа от каждого изображение" />

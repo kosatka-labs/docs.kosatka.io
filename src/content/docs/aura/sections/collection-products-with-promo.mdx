@@ -1,15 +1,17 @@
 ---
 title: "Товары коллекции с промо-баннером"
 description: "Секция нужна для показа товаров коллекции: в демо-магазине — на страницах коллекций."
-linkImage: ../../../../assets/aura/collection-products-with-promo/desktop.png
+linkImage: ../../../../assets/aura/collection-products-with-promo/desktop-frame.png
 linkImageAlt: "Секция «Товары коллекции с промо-баннером» шаблона «Аура» на компьютере"
+linkVideo: aura/collection-products-with-promo-desktop
+linkVideoAlt: "Секция «Товары коллекции с промо-баннером» шаблона «Аура» на компьютере: нажатие на сортировку «По популярности» открывает список вариантов, повторное нажатие закрывает его"
 demoUrl: "https://aura.themes.kosatka.agency/collections/vanna-i-telo#collection-products-with-promo"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/collection-products-with-promo/desktop.png'
-import phone from '../../../../assets/aura/collection-products-with-promo/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/collection-products-with-promo/desktop-frame.png'
+import phone from '../../../../assets/aura/collection-products-with-promo/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/collection-products-with-promo/phone.
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Товары коллекции с промо-баннером» шаблона «Аура» на компьютере: число товаров, фильтры и сортировка над сеткой карточек по четыре в ряд, среди них промо-баннер" />
-  <figcaption>Вверху — число товаров, кнопка «Фильтры» и сортировка. Ниже карточки по четыре в ряд, на карточках бейджи. Промо-баннер с тёмной кнопкой стоит пятым, в начале второго ряда: «Цвет кнопки» — «Тёмная».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Товары коллекции с промо-баннером» шаблона «Аура» на компьютере: число товаров, фильтры и сортировка над сеткой карточек по четыре в ряд, среди них промо-баннер"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Вверху — число товаров, кнопка «Фильтры» и сортировка. Ниже карточки по четыре в ряд, на карточках бейджи. Промо-баннер с тёмной кнопкой стоит пятым, в начале второго ряда: «Цвет кнопки» — «Тёмная». В видео нажатие на «По популярности» открывает список из пяти вариантов сортировки: «По популярности», «По рейтингу», «Новые», «Сначала дешевле» и «Сначала дороже»; повторное нажатие закрывает список.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Товары коллекции с промо-баннером» на демовитрине" poster="/media/aura/collection-products-with-promo-poster.png" width="688" height="368" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/collection-products-with-promo.webm" type="video/webm" />
-    <source src="/media/aura/collection-products-with-promo.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При нажатии на «По популярности» над сеткой товаров открывается список вариантов сортировки.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Товары коллекции с промо-баннером» шаблона «Аура» на телефоне: число товаров, кнопки фильтров и сортировки над карточками по две в ряд, между карточками промо-баннер" />
-  <figcaption>Та же секция на телефоне. Карточки стоят по две в ряд, под каждой кнопка «В корзину». Промо-баннер занимает всю ширину строки и стоит после четырёх товаров.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Товары коллекции с промо-баннером» шаблона «Аура» на телефоне: число товаров, кнопки фильтров и сортировки над карточками по две в ряд, между карточками промо-баннер"
+  video="aura/collection-products-with-promo-phone"
+  videoAlt="Секция «Товары коллекции с промо-баннером» шаблона «Аура» на телефоне: касание кнопки «По популярности» открывает список вариантов сортировки, второе касание закрывает его"
+>
+  Та же секция на телефоне. Карточки стоят по две в ряд, под каждой кнопка «В корзину». Промо-баннер занимает всю ширину строки и стоит после четырёх товаров. В видео касание кнопки «По популярности» открывает под ней тот же список вариантов сортировки, второе касание закрывает его.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

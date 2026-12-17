@@ -1,16 +1,19 @@
 ---
 title: "Баннер с размытием"
 description: "Секция нужна, чтобы представить магазин крупным фоновым изображением, а после первого экрана показать от одной до трёх карточек с преимуществами."
-linkImage: ../../../../assets/aura/hero-blur-banner/desktop.png
+linkImage: ../../../../assets/aura/hero-blur-banner/desktop-frame.png
 linkImageAlt: "Секция «Баннер с размытием» шаблона «Аура» на компьютере"
+linkVideo: aura/hero-blur-banner-desktop
+linkVideoAlt: "Секция «Баннер с размытием» шаблона «Аура» на компьютере: при прокрутке фото размывается и снизу поднимаются три карточки, при обратной прокрутке фото снова чёткое"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#hero-blur-banner"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/hero-blur-banner/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/hero-blur-banner/desktop-frame.png'
 import desktop_scrolled from '../../../../assets/aura/hero-blur-banner/desktop-scrolled.png'
-import phone from '../../../../assets/aura/hero-blur-banner/phone.png'
+import phone from '../../../../assets/aura/hero-blur-banner/phone-frame.png'
 import phone_scrolled from '../../../../assets/aura/hero-blur-banner/phone-scrolled.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -25,28 +28,30 @@ import phone_scrolled from '../../../../assets/aura/hero-blur-banner/phone-scrol
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Баннер с размытием» шаблона «Аура» на компьютере: первый экран с фоновым изображением, внизу заголовок, описание и кнопка" />
-  <figcaption>Начало прокрутки: страница прокручена к верху секции. Фоновое изображение занимает весь экран, слева внизу стоят заголовок, описание и кнопка с надписью «Купить» из настройки «Текст кнопки». Карточки на этом экране не видны: они стоят ниже.</figcaption>
-</figure>
-
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Баннер с размытием» на демовитрине" poster="/media/aura/hero-blur-banner-poster.png" width="688" height="510" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/hero-blur-banner.webm" type="video/webm" />
-    <source src="/media/aura/hero-blur-banner.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При прокрутке фотография размывается, а поверх неё появляются заголовок и кнопка.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Баннер с размытием» шаблона «Аура» на компьютере: первый экран с фоновым изображением, внизу заголовок, описание и кнопка"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Начало прокрутки: страница прокручена к верху секции. Фоновое изображение занимает весь экран, слева внизу стоят заголовок, описание и кнопка с надписью «Купить» из настройки «Текст кнопки». Карточки на этом экране не видны: они стоят ниже. В видео при прокрутке вниз фото размывается, заголовок с кнопкой уходят вверх, а снизу поднимаются три карточки; потом страница прокручивается обратно, и фото снова становится чётким.
+</Shot>
 
 <figure class="shot">
   <Image src={desktop_scrolled} width={1600} alt="Секция «Баннер с размытием» шаблона «Аура» на компьютере: размытое фоновое изображение и три карточки в один ряд" />
   <figcaption>Конец прокрутки секции. Фоновое изображение на месте, но размыто, поверх него стоят три карточки в один ряд: изображение, заголовок и описание. Ссылок внизу карточек на снимке нет; вверху виден нижний край кнопки.</figcaption>
 </figure>
 
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Баннер с размытием» шаблона «Аура» на телефоне: первый экран с фоновым изображением, внизу по центру заголовок, описание и кнопка" />
-  <figcaption>Та же секция на телефоне, начало прокрутки. Изображение занимает весь экран, заголовок, описание и кнопка стоят по центру внизу.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Баннер с размытием» шаблона «Аура» на телефоне: первый экран с фоновым изображением, внизу по центру заголовок, описание и кнопка"
+  video="aura/hero-blur-banner-phone"
+  videoAlt="Секция «Баннер с размытием» шаблона «Аура» на телефоне: при прокрутке фото размывается и поверх него поднимаются карточки"
+>
+  Та же секция на телефоне, начало прокрутки. Изображение занимает весь экран, заголовок, описание и кнопка стоят по центру внизу. В видео при прокрутке вниз фото размывается, а поверх него поднимаются карточки друг под другом.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phone_scrolled} width={750} alt="Секция «Баннер с размытием» шаблона «Аура» на телефоне: кнопка вверху и первая карточка на размытом фоне" />

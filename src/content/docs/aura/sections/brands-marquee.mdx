@@ -1,15 +1,17 @@
 ---
 title: "Бегущая лента брендов"
 description: "Секция нужна, чтобы представить магазин через логотипы брендов: они стоят в одну строку, которая сама движется по кругу."
-linkImage: ../../../../assets/aura/brands-marquee/desktop.png
+linkImage: ../../../../assets/aura/brands-marquee/desktop-frame.png
 linkImageAlt: "Секция «Бегущая лента брендов» шаблона «Аура» на компьютере"
+linkVideo: aura/brands-marquee-desktop
+linkVideoAlt: "Секция «Бегущая лента брендов» шаблона «Аура» на компьютере: верхняя лента логотипов брендов движется справа налево, нижняя — слева направо"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#brands-marquee"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/brands-marquee/desktop.png'
-import phone from '../../../../assets/aura/brands-marquee/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/brands-marquee/desktop-frame.png'
+import phone from '../../../../assets/aura/brands-marquee/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/brands-marquee/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Бегущая лента брендов» шаблона «Аура» на компьютере: две секции подряд, в каждой логотипы брендов в одну строку" />
-  <figcaption>Две секции подряд. Верхняя стоит на белом фоне, нижняя — на бежевом; порядок логотипов в них разный. Справа крайний логотип обрезан краем секции.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Бегущая лента брендов» шаблона «Аура» на компьютере: две секции подряд, в каждой логотипы брендов в одну строку"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Две секции подряд. Верхняя стоит на белом фоне, нижняя — на бежевом; порядок логотипов в них разный. Справа крайний логотип обрезан краем секции. В видео верхняя лента движется справа налево, нижняя — слева направо.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Бегущая лента брендов» на демовитрине" poster="/media/aura/brands-marquee-poster.png" width="688" height="192" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/brands-marquee.webm" type="video/webm" />
-    <source src="/media/aura/brands-marquee.mp4" type="video/mp4" />
-  </video>
-  <figcaption>В двух рядах движутся логотипы брендов. На место логотипов, ушедших за край, появляются следующие.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Бегущая лента брендов» шаблона «Аура» на телефоне: две секции подряд, в каждой два логотипа" />
-  <figcaption>Та же секция на телефоне, две подряд. В каждой в кадр помещаются два логотипа.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Бегущая лента брендов» шаблона «Аура» на телефоне: две секции подряд, в каждой два логотипа"
+  video="aura/brands-marquee-phone"
+  videoAlt="Секция «Бегущая лента брендов» шаблона «Аура» на телефоне: верхняя лента логотипов брендов движется справа налево, нижняя — слева направо"
+>
+  Та же секция на телефоне, две подряд. В каждой в кадр помещаются два логотипа. В видео ленты движутся в разные стороны, как на компьютере.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

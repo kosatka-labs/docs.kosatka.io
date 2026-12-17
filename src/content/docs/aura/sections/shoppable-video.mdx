@@ -1,15 +1,17 @@
 ---
 title: "Видео-витрина"
 description: "Секция нужна для показа товаров на фоне видео: видео занимает всю секцию, а поверх него стоит строка карточек."
-linkImage: ../../../../assets/aura/shoppable-video/desktop.png
+linkImage: ../../../../assets/aura/shoppable-video/desktop-frame.png
 linkImageAlt: "Секция «Видео-витрина» шаблона «Аура» на компьютере"
+linkVideo: aura/shoppable-video-desktop
+linkVideoAlt: "Секция «Видео-витрина» шаблона «Аура» на компьютере: девушка протирает лицо ватным диском, карточки товаров внизу остаются на месте"
 demoUrl: "https://aura.themes.kosatka.agency/demo/how-to-use#shoppable-video"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/shoppable-video/desktop.png'
-import phone from '../../../../assets/aura/shoppable-video/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/shoppable-video/desktop-frame.png'
+import phone from '../../../../assets/aura/shoppable-video/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/shoppable-video/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Видео-витрина» шаблона «Аура» на компьютере: видео на всю секцию и три карточки товаров в нижней части" />
-  <figcaption>Видео из настройки «Фоновое видео» занимает всю секцию; на снимке один его кадр. В правом верхнем углу значок выключенного звука. В нижней части стоят три карточки товаров: фото, бренд, название, цена и значок корзины.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Видео-витрина» шаблона «Аура» на компьютере: видео на всю секцию и три карточки товаров в нижней части"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Видео из настройки «Фоновое видео» занимает всю секцию; на снимке один его кадр. В правом верхнем углу значок выключенного звука. В нижней части стоят три карточки товаров: фото, бренд, название, цена и значок корзины. В видео девушка протирает лицо ватным диском, а три карточки товаров внизу остаются на месте.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Видео-витрина» на демовитрине" poster="/media/aura/shoppable-video-poster.png" width="688" height="482" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/shoppable-video.webm" type="video/webm" />
-    <source src="/media/aura/shoppable-video.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При нажатии на стрелку ряд товаров поверх видео сдвигается влево. Справа появляется следующая карточка.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Видео-витрина» шаблона «Аура» на телефоне: видео на всю секцию и карточка товара в нижней части, рядом виден край следующей" />
-  <figcaption>Та же секция на телефоне. Высота секции здесь 600 px, на компьютере 700 px. В нижней части стоит одна карточка почти во всю ширину, справа виден край следующей.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Видео-витрина» шаблона «Аура» на телефоне: видео на всю секцию и карточка товара в нижней части, рядом виден край следующей"
+  video="aura/shoppable-video-phone"
+  videoAlt="Секция «Видео-витрина» шаблона «Аура» на телефоне: свайп влево показывает следующую карточку товара, свайп вправо возвращает первую"
+>
+  Та же секция на телефоне. Высота секции здесь 600 px, на компьютере 700 px. В нижней части стоит одна карточка почти во всю ширину, справа виден край следующей. В видео свайп влево показывает следующую карточку товара, а свайп вправо возвращает первую. Фоновое видео в этом ролике стоит на одном кадре.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

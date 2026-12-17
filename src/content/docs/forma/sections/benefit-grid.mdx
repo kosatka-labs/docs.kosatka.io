@@ -8,8 +8,9 @@ demoUrl: "https://forma.themes.kosatka.agency/benefits"
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
+import Shot from '../../../../components/Shot.astro'
 import desktopNumbers from '../../../../assets/benefit-grid/desktop-numbers.png'
-import desktopIcons from '../../../../assets/benefit-grid/desktop-icons.png'
+import desktopIcons from '../../../../assets/benefit-grid/desktop-icons-frame.png'
 import phoneIcons from '../../../../assets/benefit-grid/phone-icons.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -29,10 +30,14 @@ import phoneIcons from '../../../../assets/benefit-grid/phone-icons.png'
   <figcaption>Преимущества. Три карточки стоят в ряд, в каждой заданы «Заголовок» и «Описание». «Иконка» не загружена, поэтому на её месте — номера 01, 02 и 03. Кнопок нет, потому что не задана «Ссылка».</figcaption>
 </figure>
 
-<figure class="shot">
-  <Image src={desktopIcons} width={1600} alt="Секция «Преимущества» шаблона «Форма» на компьютере: три карточки в ряд, в каждой иконка и кнопка" />
-  <figcaption>Сервисные преимущества. В отличие от первого варианта, в каждую карточку загружена «Иконка», поэтому номеров нет. Задана и «Ссылка», так что под описанием стоит кнопка с надписью «Подробнее».</figcaption>
-</figure>
+<Shot
+  image={desktopIcons}
+  alt="Секция «Преимущества» шаблона «Форма» на компьютере: три карточки в ряд, в каждой иконка и кнопка"
+  video="forma/benefit-grid-desktop-icons"
+  videoAlt="Секция «Преимущества» шаблона «Форма» на компьютере: покупатель наводит курсор на кнопку «Подробнее» в первой карточке, затем во второй — надпись на кнопке уезжает вверх, снизу на её место встаёт такая же"
+>
+  Сервисные преимущества. В отличие от первого варианта, в каждую карточку загружена «Иконка», поэтому номеров нет. Задана и «Ссылка», так что под описанием стоит кнопка с надписью «Подробнее». В видео покупатель наводит курсор на кнопку «Подробнее» в первой карточке, затем во второй: надпись на кнопке уезжает вверх, а снизу на её место встаёт такая же.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phoneIcons} width={750} alt="Секция «Преимущества» шаблона «Форма» на телефоне: карточки одна под другой, в каждой иконка и кнопка" />

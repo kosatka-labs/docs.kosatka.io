@@ -1,14 +1,17 @@
 ---
 title: "Карточки коллекций"
 description: "Секция нужна для перехода в коллекции магазина: в демо-магазине — с главной страницы и со страницы одной коллекции. В ней стоят заголовок и карточки: изображение коллекции и под ним её название."
-linkImage: ../../../../assets/aura/collection-photo-cards/desktop.png
+linkImage: ../../../../assets/aura/collection-photo-cards/desktop-frame.png
 linkImageAlt: "Секция «Карточки коллекций» шаблона «Аура» на компьютере"
+linkVideo: aura/collection-photo-cards-desktop
+linkVideoAlt: "Секция «Карточки коллекций» шаблона «Аура» на компьютере: курсор по очереди наводится на четыре карточки, у карточки под курсором бледнеет название"
 demoUrl: "https://aura.themes.kosatka.agency/demo/show-collections#collection-photo-cards"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/collection-photo-cards/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/collection-photo-cards/desktop-frame.png'
 import phone from '../../../../assets/aura/collection-photo-cards/phone.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -23,10 +26,14 @@ import phone from '../../../../assets/aura/collection-photo-cards/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Карточки коллекций» шаблона «Аура» на компьютере: заголовок и четыре карточки коллекций в один ряд" />
-  <figcaption>Заголовок «Популярные коллекции» стоит по центру, под ним четыре карточки в один ряд: изображение и название коллекции. «Режим отображения» — «Сетка».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Карточки коллекций» шаблона «Аура» на компьютере: заголовок и четыре карточки коллекций в один ряд"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Заголовок «Популярные коллекции» стоит по центру, под ним четыре карточки в один ряд: изображение и название коллекции. «Режим отображения» — «Сетка». В видео курсор по очереди наводится на четыре карточки, и у карточки под курсором бледнеет название.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phone} width={750} alt="Секция «Карточки коллекций» шаблона «Аура» на телефоне: заголовок и четыре карточки в два ряда" />

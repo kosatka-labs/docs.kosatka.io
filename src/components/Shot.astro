@@ -16,9 +16,12 @@ interface Props {
   video?: string
   // Что происходит в видео: текст для программы чтения с экрана.
   videoAlt?: string
+  // Доля ширины колонки в процентах. Нужна кадру, обрезанному справа по содержимому секции: масштаб тот же, что у кадров на всю ширину.
+  share?: number
 }
 
-const { image, alt, width = 1600, phone = false, video, videoAlt } = Astro.props
+const { image, alt, width = 1600, phone = false, video, videoAlt, share } = Astro.props
+const shareStyle = share ? `width: ${share}%` : undefined
 if (video && !videoAlt) throw new Error(`У видео ${video} нет текста для программы чтения с экрана`)
 ---
 
@@ -43,7 +46,7 @@ if (video && !videoAlt) throw new Error(`У видео ${video} нет текс�
             Видео
           </button>
         </div>
-        <div class="shot__frame">
+        <div class="shot__frame" style={shareStyle}>
           <Image src={image} width={width} alt={alt} />
           <video muted loop playsinline preload="none" aria-label={videoAlt} tabindex="-1" hidden>
             <source src={`/media/${video}.webm`} type="video/webm" />
@@ -63,7 +66,7 @@ if (video && !videoAlt) throw new Error(`У видео ${video} нет текс�
         </div>
       </kosatka-shot>
     ) : (
-      <Image src={image} width={width} alt={alt} />
+      <Image src={image} width={width} alt={alt} style={shareStyle} />
     )
   }
   {Astro.slots.has('default') && <figcaption><slot /></figcaption>}

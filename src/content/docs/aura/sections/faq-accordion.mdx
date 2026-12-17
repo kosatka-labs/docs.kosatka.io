@@ -1,15 +1,17 @@
 ---
 title: "Вопросы и ответы"
 description: "Секция нужна для ответов на вопросы списком: в демо-магазине — на странице карточки товара (вариант 2). Ответ открывается по нажатию на вопрос."
-linkImage: ../../../../assets/aura/faq-accordion/desktop.png
+linkImage: ../../../../assets/aura/faq-accordion/desktop-frame.png
 linkImageAlt: "Секция «Вопросы и ответы» шаблона «Аура» на компьютере"
+linkVideo: aura/faq-accordion-desktop
+linkVideoAlt: "Секция «Вопросы и ответы» шаблона «Аура» на компьютере: нажатие на первый вопрос открывает ответ, повторное нажатие закрывает его"
 demoUrl: "https://aura.themes.kosatka.agency/demo/faq#faq-accordion"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/faq-accordion/desktop.png'
-import phone from '../../../../assets/aura/faq-accordion/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/faq-accordion/desktop-frame.png'
+import phone from '../../../../assets/aura/faq-accordion/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/faq-accordion/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Вопросы и ответы» шаблона «Аура» на компьютере: три вопроса списком, у каждого справа знак «плюс», между вопросами тонкие линии" />
-  <figcaption>Три вопроса стоят друг под другом, между ними тонкие линии. У каждого справа знак «плюс», все ответы закрыты. Список стоит по центру и не занимает всю ширину.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Вопросы и ответы» шаблона «Аура» на компьютере: три вопроса списком, у каждого справа знак «плюс», между вопросами тонкие линии"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Три вопроса стоят друг под другом, между ними тонкие линии. У каждого справа знак «плюс», все ответы закрыты. Список стоит по центру и не занимает всю ширину. В видео нажатие на первый вопрос открывает ответ, «плюс» меняется на «минус»; повторное нажатие закрывает ответ.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Вопросы и ответы» на демовитрине" poster="/media/aura/faq-accordion-poster.png" width="688" height="112" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/faq-accordion.webm" type="video/webm" />
-    <source src="/media/aura/faq-accordion.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При нажатии на первый вопрос под ним появляется текст ответа. Повторное нажатие сворачивает ответ.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Вопросы и ответы» шаблона «Аура» на телефоне: три вопроса друг под другом, длинные вопросы в две строки" />
-  <figcaption>Та же секция на телефоне. Вопросы стоят друг под другом на всю ширину экрана, длинный вопрос переносится на вторую строку, знак «плюс» остаётся справа.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Вопросы и ответы» шаблона «Аура» на телефоне: три вопроса друг под другом, длинные вопросы в две строки"
+  video="aura/faq-accordion-phone"
+  videoAlt="Секция «Вопросы и ответы» шаблона «Аура» на телефоне: касание «плюса» открывает ответ на первый вопрос, второе касание закрывает его"
+>
+  Та же секция на телефоне. Вопросы стоят друг под другом на всю ширину экрана, длинный вопрос переносится на вторую строку, знак «плюс» остаётся справа. В видео касание «плюса» у первого вопроса открывает ответ, второе касание закрывает его.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

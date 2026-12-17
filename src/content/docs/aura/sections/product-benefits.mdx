@@ -1,15 +1,17 @@
 ---
 title: "Преимущества товара"
 description: "Секция нужна, чтобы показать покупателю преимущества товара: в демо-магазине — на карточках товаров и на странице задачи «Объяснить состав и особенности»."
-linkImage: ../../../../assets/aura/product-benefits/desktop.png
+linkImage: ../../../../assets/aura/product-benefits/desktop-frame.png
 linkImageAlt: "Секция «Преимущества товара» шаблона «Аура» на компьютере"
+linkVideo: aura/product-benefits-desktop
+linkVideoAlt: "Секция «Преимущества товара» шаблона «Аура» на компьютере: в круглом окне по центру идёт видео, лес сменяется морским берегом"
 demoUrl: "https://aura.themes.kosatka.agency/demo/ingredients-features#product-benefits"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/product-benefits/desktop.png'
-import phone from '../../../../assets/aura/product-benefits/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/product-benefits/desktop-frame.png'
+import phone from '../../../../assets/aura/product-benefits/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/product-benefits/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Преимущества товара» шаблона «Аура» на компьютере: заголовок, по центру видео, по бокам четыре преимущества с иконками" />
-  <figcaption>Заголовок «Преимущества наших товаров» стоит по центру, под ним по центру — видео: «Тип медиа» — «Видео». По бокам четыре преимущества с иконкой-цифрой, названием и описанием: первое и третье в левой колонке, второе и четвёртое — в правой.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Преимущества товара» шаблона «Аура» на компьютере: заголовок, по центру видео, по бокам четыре преимущества с иконками"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Заголовок «Преимущества наших товаров» стоит по центру, под ним по центру — видео: «Тип медиа» — «Видео». По бокам четыре преимущества с иконкой-цифрой, названием и описанием: первое и третье в левой колонке, второе и четвёртое — в правой. В видео в круглом окне лес сменяется морским берегом, а преимущества по бокам остаются на месте.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Преимущества товара» на демовитрине" poster="/media/aura/product-benefits-poster.png" width="688" height="378" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/product-benefits.webm" type="video/webm" />
-    <source src="/media/aura/product-benefits.mp4" type="video/mp4" />
-  </video>
-  <figcaption>В круглом окне по центру идёт видео. По обе стороны от него остаются описания преимуществ.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Преимущества товара» шаблона «Аура» на телефоне: заголовок, видео и четыре преимущества друг под другом" />
-  <figcaption>Та же секция на телефоне. Заголовок, видео и преимущества стоят друг под другом, иконка — слева от названия и описания. Преимущества идут в порядке списка «Преимущества».</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Преимущества товара» шаблона «Аура» на телефоне: заголовок, видео и четыре преимущества друг под другом"
+  video="aura/product-benefits-phone"
+  videoAlt="Секция «Преимущества товара» шаблона «Аура» на телефоне: в круглом окне идёт видео, лес сменяется морским берегом"
+>
+  Та же секция на телефоне. Заголовок, видео и преимущества стоят друг под другом, иконка — слева от названия и описания. Преимущества идут в порядке списка «Преимущества». В видео в круглом окне лес сменяется морским берегом, а преимущества под ним остаются на месте.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

@@ -8,8 +8,9 @@ demoUrl: "https://aura.themes.kosatka.agency/products/nourishing-balzam-dlya-ruk
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
+import Shot from '../../../../components/Shot.astro'
 import desktop from '../../../../assets/aura/background-video-hero/desktop.png'
-import phone from '../../../../assets/aura/background-video-hero/phone.png'
+import phone from '../../../../assets/aura/background-video-hero/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -28,18 +29,16 @@ import phone from '../../../../assets/aura/background-video-hero/phone.png'
   <figcaption>Видео заполняет всю секцию, по центру поверх него стоят подпись «Создано в гармонии с природой» и заголовок «100% натуральные ингредиенты». Цвет надписей определяет настройка «Цвет текста поверх видео».</figcaption>
 </figure>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Видеобаннер с заголовком» на демовитрине" poster="/media/aura/background-video-hero-poster.png" width="688" height="402" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/background-video-hero.webm" type="video/webm" />
-    <source src="/media/aura/background-video-hero.mp4" type="video/mp4" />
-  </video>
-  <figcaption>На фоне лес сменяется морским берегом. Заголовок остаётся поверх видео.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Видеобаннер с заголовком» шаблона «Аура» на телефоне: подпись и заголовок по центру поверх фонового видео, заголовок в три строки" />
-  <figcaption>Та же секция на телефоне. Подпись стоит над заголовком, заголовок переносится на три строки; видео занимает всю секцию и обрезается по краям.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Видеобаннер с заголовком» шаблона «Аура» на телефоне: подпись и заголовок по центру поверх фонового видео, заголовок в три строки"
+  video="aura/background-video-hero-phone"
+  videoAlt="Секция «Видеобаннер с заголовком» шаблона «Аура» на телефоне: на фоне идёт видео, лес сменяется морским берегом, подпись и заголовок остаются на месте"
+>
+  Та же секция на телефоне. Подпись стоит над заголовком, заголовок переносится на три строки; видео занимает всю секцию и обрезается по краям. В видео лес на фоне сменяется морским берегом, а подпись и заголовок остаются на месте.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

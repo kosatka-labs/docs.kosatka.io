@@ -1,15 +1,17 @@
 ---
 title: "Инфоблок с иконками"
 description: "Секция нужна, чтобы коротко представить магазин и его особенности: в демо-магазине — «Любим животных», «Доставляем быстро», «Натурально» и «Экологично»."
-linkImage: ../../../../assets/aura/features-banner/desktop.png
+linkImage: ../../../../assets/aura/features-banner/desktop-frame.png
 linkImageAlt: "Секция «Инфоблок с иконками» шаблона «Аура» на компьютере"
+linkVideo: aura/features-banner-desktop
+linkVideoAlt: "Секция «Инфоблок с иконками» шаблона «Аура» на компьютере: при прокрутке секция въезжает в окно, преимущества поднимаются снизу и проявляются"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#features-banner"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/features-banner/desktop.png'
-import phone from '../../../../assets/aura/features-banner/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/features-banner/desktop-frame.png'
+import phone from '../../../../assets/aura/features-banner/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,15 +25,25 @@ import phone from '../../../../assets/aura/features-banner/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Инфоблок с иконками» шаблона «Аура» на компьютере: четыре преимущества в один ряд, у каждого иконка, под ней заголовок и описание" />
-  <figcaption>Четыре преимущества в один ряд: у каждого иконка, под ней заголовок и описание, всё по центру. В настройке «Преимущества» четыре элемента.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Инфоблок с иконками» шаблона «Аура» на компьютере: четыре преимущества в один ряд, у каждого иконка, под ней заголовок и описание"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Четыре преимущества в один ряд: у каждого иконка, под ней заголовок и описание, всё по центру. В настройке «Преимущества» четыре элемента. В видео секция въезжает в окно при прокрутке, и преимущества поднимаются снизу и проявляются.
+</Shot>
 
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Инфоблок с иконками» шаблона «Аура» на телефоне: четыре преимущества друг под другом, у каждого иконка слева, заголовок и описание справа" />
-  <figcaption>Та же секция на телефоне. Преимущества стоят друг под другом: иконка слева, справа от неё заголовок и описание, текст выровнен по левому краю.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Инфоблок с иконками» шаблона «Аура» на телефоне: четыре преимущества друг под другом, у каждого иконка слева, заголовок и описание справа"
+  video="aura/features-banner-phone"
+  videoAlt="Секция «Инфоблок с иконками» шаблона «Аура» на телефоне: при прокрутке преимущества поднимаются снизу и проявляются"
+>
+  Та же секция на телефоне. Преимущества стоят друг под другом: иконка слева, справа от неё заголовок и описание, текст выровнен по левому краю. В видео при прокрутке преимущества поднимаются снизу и проявляются.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

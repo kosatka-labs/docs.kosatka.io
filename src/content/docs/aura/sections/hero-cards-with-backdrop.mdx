@@ -8,9 +8,10 @@ demoUrl: "https://aura.themes.kosatka.agency/demo/show-collections#hero-cards-wi
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
+import Shot from '../../../../components/Shot.astro'
 import desktop from '../../../../assets/aura/hero-cards-with-backdrop/desktop.png'
 import phone from '../../../../assets/aura/hero-cards-with-backdrop/phone.png'
-import phone_second from '../../../../assets/aura/hero-cards-with-backdrop/phone-second.png'
+import phone_second from '../../../../assets/aura/hero-cards-with-backdrop/phone-second-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -29,23 +30,21 @@ import phone_second from '../../../../assets/aura/hero-cards-with-backdrop/phone
   <figcaption>Три баннера в один ряд. Заголовок, описание и кнопка «Купить» стоят по центру внизу фото, у всех баннеров кнопка одинаковая.</figcaption>
 </figure>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Промо-баннеры с фоновыми изображениями» на демовитрине" poster="/media/aura/hero-cards-with-backdrop-poster.png" width="688" height="908" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/hero-cards-with-backdrop.webm" type="video/webm" />
-    <source src="/media/aura/hero-cards-with-backdrop.mp4" type="video/mp4" />
-  </video>
-  <figcaption>На телефоне при нажатии на стрелку баннер «Орхидея» сменяется баннером «Бакучиол».</figcaption>
-</figure>
-
 <figure class="shot shot--phone">
   <Image src={phone} width={750} alt="Секция «Промо-баннеры с фоновыми изображениями» шаблона «Аура» на телефоне: три баннера друг под другом, на фото заголовок, описание и кнопка" />
   <figcaption>Та же секция на телефоне. «Режим отображения в мобильной версии» — «Сетка»: баннеры стоят друг под другом, фото на всю ширину, а заголовок, описание и кнопка — внизу фото.</figcaption>
 </figure>
 
-<figure class="shot shot--phone">
-  <Image src={phone_second} width={750} alt="Секция «Промо-баннеры с фоновыми изображениями» шаблона «Аура» на телефоне: один баннер с заголовком, описанием, кнопкой и стрелкой к следующему баннеру" />
-  <figcaption>Вариант «Слайдер» на телефоне: это второй вариант секции на той же странице демо-магазина, на компьютере он выглядит так же, как первый. Виден один баннер, на фото справа стоит стрелка к следующему.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone_second}
+  alt="Секция «Промо-баннеры с фоновыми изображениями» шаблона «Аура» на телефоне: один баннер с заголовком, описанием, кнопкой и стрелкой к следующему баннеру"
+  video="aura/hero-cards-with-backdrop-phone-second"
+  videoAlt="Секция «Промо-баннеры с фоновыми изображениями» шаблона «Аура» на телефоне: свайп влево показывает баннер «Бакучиол», свайп вправо возвращает баннер «Орхидея»"
+>
+  Вариант «Слайдер» на телефоне: это второй вариант секции на той же странице демо-магазина, на компьютере он выглядит так же, как первый. Виден один баннер, на фото справа стоит стрелка к следующему. В видео свайп влево показывает баннер «Бакучиол», а свайп вправо возвращает баннер «Орхидея».
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

@@ -1,15 +1,17 @@
 ---
 title: "Карусель карточек отзывов"
 description: "Секция нужна, чтобы показать отзывы покупателей карточками: в демо-магазине — на главной «Aura Glow». В карточке стоят заголовок отзыва, его текст, имя автора с подписью и оценка."
-linkImage: ../../../../assets/aura/testimonials-cards-carousel/desktop.png
+linkImage: ../../../../assets/aura/testimonials-cards-carousel/desktop-frame.png
 linkImageAlt: "Секция «Карусель карточек отзывов» шаблона «Аура» на компьютере"
+linkVideo: aura/testimonials-cards-carousel-desktop
+linkVideoAlt: "Секция «Карусель карточек отзывов» шаблона «Аура» на компьютере: нажатие на стрелку «вперёд» прокручивает ряд до конца, стрелка «назад» возвращает его к началу"
 demoUrl: "https://aura.themes.kosatka.agency/demo/testimonials#testimonials-cards-carousel"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/testimonials-cards-carousel/desktop.png'
-import phone from '../../../../assets/aura/testimonials-cards-carousel/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/testimonials-cards-carousel/desktop-frame.png'
+import phone from '../../../../assets/aura/testimonials-cards-carousel/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/testimonials-cards-carousel/phone.png
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Карусель карточек отзывов» шаблона «Аура» на компьютере: три карточки отзывов в одну строку, справа начало четвёртой и стрелка" />
-  <figcaption>Три карточки отзывов в одну строку, справа от них начинается четвёртая. В каждой карточке сверху заголовок и текст отзыва, внизу — имя автора с подписью «подтверждённый покупатель» и пять звёзд оценки. Справа стоит стрелка «вперёд»; стрелки «назад» нет, потому что листать назад некуда. Фото автора не загружено, поэтому его в карточках нет.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Карусель карточек отзывов» шаблона «Аура» на компьютере: три карточки отзывов в одну строку, справа начало четвёртой и стрелка"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Три карточки отзывов в одну строку, справа от них начинается четвёртая. В каждой карточке сверху заголовок и текст отзыва, внизу — имя автора с подписью «подтверждённый покупатель» и пять звёзд оценки. Справа стоит стрелка «вперёд»; стрелки «назад» нет, потому что листать назад некуда. Фото автора не загружено, поэтому его в карточках нет. В видео при нажатии на стрелку «вперёд» ряд прокручивается до конца, слева появляется стрелка «назад», и она возвращает ряд к началу.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Карусель карточек отзывов» на демовитрине" poster="/media/aura/testimonials-cards-carousel-poster.png" width="688" height="218" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/testimonials-cards-carousel.webm" type="video/webm" />
-    <source src="/media/aura/testimonials-cards-carousel.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При нажатии на стрелку ряд отзывов сдвигается влево. Справа появляется следующая карточка.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Карусель карточек отзывов» шаблона «Аура» на телефоне: одна карточка отзыва почти во всю ширину, справа начало следующей" />
-  <figcaption>Та же секция на телефоне. Карточка занимает почти всю ширину, справа видна часть следующей. Части карточки стоят в том же порядке; стрелок на телефоне нет.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Карусель карточек отзывов» шаблона «Аура» на телефоне: одна карточка отзыва почти во всю ширину, справа начало следующей"
+  video="aura/testimonials-cards-carousel-phone"
+  videoAlt="Секция «Карусель карточек отзывов» шаблона «Аура» на телефоне: свайп влево показывает следующую карточку, свайп вправо возвращает первую"
+>
+  Та же секция на телефоне. Карточка занимает почти всю ширину, справа видна часть следующей. Части карточки стоят в том же порядке; стрелок на телефоне нет. В видео свайп влево показывает следующую карточку, а свайп вправо возвращает первую.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

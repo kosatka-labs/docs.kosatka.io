@@ -1,15 +1,17 @@
 ---
 title: "Сплит-баннер с видео и кнопкой"
 description: "Секция нужна, чтобы представить магазин и показать применение товара: в одной части секции идёт видео, в другой — изображение с заголовком, описанием и кнопкой."
-linkImage: ../../../../assets/aura/split-video-hero/desktop.png
+linkImage: ../../../../assets/aura/split-video-hero/desktop-frame.png
 linkImageAlt: "Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на компьютере"
+linkVideo: aura/split-video-hero-desktop
+linkVideoAlt: "Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на компьютере: справа идёт видео, девушка поправляет волосы, слева остаются изображение флакона, текст и кнопка"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#split-video-hero"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/split-video-hero/desktop.png'
-import phone from '../../../../assets/aura/split-video-hero/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/split-video-hero/desktop-frame.png'
+import phone from '../../../../assets/aura/split-video-hero/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/split-video-hero/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на компьютере: изображение флакона, заголовок и кнопка слева, видео справа" />
-  <figcaption>Видео стоит справа, слева — изображение флакона, внизу на нём заголовок «Сияющие волосы с аргановым маслом», описание и кнопка «Смотреть». «Положение видео» — «Справа».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на компьютере: изображение флакона, заголовок и кнопка слева, видео справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Видео стоит справа, слева — изображение флакона, внизу на нём заголовок «Сияющие волосы с аргановым маслом», описание и кнопка «Смотреть». «Положение видео» — «Справа». В видео справа девушка поправляет волосы, а изображение флакона, текст и кнопка слева остаются на месте.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Сплит-баннер с видео и кнопкой» на демовитрине" poster="/media/aura/split-video-hero-poster.png" width="688" height="344" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/split-video-hero.webm" type="video/webm" />
-    <source src="/media/aura/split-video-hero.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Справа идёт видео. Слева остаются изображение флакона, текст и кнопка.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на телефоне: видео над изображением флакона, заголовком и кнопкой" />
-  <figcaption>Та же секция на телефоне. Видео стоит над изображением, заголовок и кнопка — внизу изображения. Описания на снимке нет: на телефоне шириной до 599 px оно не показывается.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на телефоне: видео над изображением флакона, заголовком и кнопкой"
+  video="aura/split-video-hero-phone"
+  videoAlt="Секция «Сплит-баннер с видео и кнопкой» шаблона «Аура» на телефоне: вверху идёт видео, девушка поправляет волосы, ниже остаются изображение флакона, заголовок и кнопка"
+>
+  Та же секция на телефоне. Видео стоит над изображением, заголовок и кнопка — внизу изображения. Описания на снимке нет: на телефоне шириной до 599 px оно не показывается. В видео вверху девушка поправляет волосы, а изображение флакона, заголовок и кнопка ниже остаются на месте.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

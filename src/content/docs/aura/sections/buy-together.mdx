@@ -1,15 +1,17 @@
 ---
 title: "Комплект товаров"
 description: "Секция нужна для показа комплекта из товаров коллекции: на фотографии стоят пронумерованные точки, а рядом — список этих товаров с ценами."
-linkImage: ../../../../assets/aura/buy-together/desktop.png
+linkImage: ../../../../assets/aura/buy-together/desktop-frame.png
 linkImageAlt: "Секция «Комплект товаров» шаблона «Аура» на компьютере"
+linkVideo: aura/buy-together-desktop
+linkVideoAlt: "Секция «Комплект товаров» шаблона «Аура» на компьютере: нажатие на точку 1 выделяет первый товар списка, повторное нажатие снимает выделение"
 demoUrl: "https://aura.themes.kosatka.agency/demo/sets-and-bundles#buy-together"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/buy-together/desktop.png'
-import phone from '../../../../assets/aura/buy-together/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/buy-together/desktop-frame.png'
+import phone from '../../../../assets/aura/buy-together/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/aura/buy-together/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Комплект товаров» шаблона «Аура» на компьютере: слева фотография с тремя пронумерованными точками, справа заголовок и список из трёх товаров" />
-  <figcaption>Фотография стоит слева, заголовок и список из трёх товаров справа: «Положение изображения» — «Слева». На фото три точки с номерами 1, 2 и 3, у строк списка те же номера. В строке — фото, название, цена и значок корзины.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Комплект товаров» шаблона «Аура» на компьютере: слева фотография с тремя пронумерованными точками, справа заголовок и список из трёх товаров"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Фотография стоит слева, заголовок и список из трёх товаров справа: «Положение изображения» — «Слева». На фото три точки с номерами 1, 2 и 3, у строк списка те же номера. В строке — фото, название, цена и значок корзины. В видео нажатие на точку 1 оставляет яркой первую строку списка, остальные строки бледнеют; повторное нажатие снова делает все строки яркими.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Комплект товаров» на демовитрине" poster="/media/aura/buy-together-poster.png" width="688" height="298" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/aura/buy-together.webm" type="video/webm" />
-    <source src="/media/aura/buy-together.mp4" type="video/mp4" />
-  </video>
-  <figcaption>При нажатии на точку на фото соответствующий товар в списке остаётся ярким, а остальные строки бледнеют.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Комплект товаров» шаблона «Аура» на телефоне: фотография с тремя пронумерованными точками над заголовком и списком из трёх товаров" />
-  <figcaption>Та же секция на телефоне. Фотография стоит над заголовком и списком, заголовок прижат к левому краю. Положение точек на телефоне задают «По горизонтали на телефоне» и «По вертикали на телефоне», отдельно от настроек для компьютера.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Комплект товаров» шаблона «Аура» на телефоне: фотография с тремя пронумерованными точками над заголовком и списком из трёх товаров"
+  video="aura/buy-together-phone"
+  videoAlt="Секция «Комплект товаров» шаблона «Аура» на телефоне: касание точки 1 выделяет первый товар списка, второе касание снимает выделение"
+>
+  Та же секция на телефоне. Фотография стоит над заголовком и списком, заголовок прижат к левому краю. Положение точек на телефоне задают «По горизонтали на телефоне» и «По вертикали на телефоне», отдельно от настроек для компьютера. В видео касание точки 1 оставляет яркой первую строку списка, остальные строки бледнеют; второе касание снова делает все строки яркими.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

@@ -32,7 +32,7 @@ export const tasks = [
     slug: 'show-collections',
     title: 'Показать коллекции',
     demoPage: `${DEMO}/demo/show-collections`,
-    // «Список всех коллекций» под задачей пока не стоит: в демо-магазине на его месте секция из невыпущенной версии шаблона.
+    // «Каталог» под задачей пока не стоит: у секции нет своей страницы.
     sections: ['hero-cards-with-description', 'hero-cards-with-backdrop', 'collection-photo-cards', 'collection-color-links'],
   },
   {

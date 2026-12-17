@@ -1,15 +1,16 @@
 ---
 title: "Видеобаннер с заголовком"
 description: "Секция нужна, чтобы представить товар в деталях: фоновое видео занимает всю секцию, а поверх него стоят подпись и заголовок."
-linkImage: ../../../../assets/aura/background-video-hero/desktop.png
+linkImage: ../../../../assets/aura/background-video-hero/desktop-frame.png
 linkImageAlt: "Секция «Видеобаннер с заголовком» шаблона «Аура» на компьютере"
+linkVideo: aura/background-video-hero-desktop
+linkVideoAlt: "Секция «Видеобаннер с заголовком» шаблона «Аура» на компьютере: на фоне идёт видео, лес сменяется морским берегом, подпись и заголовок остаются на месте"
 demoUrl: "https://aura.themes.kosatka.agency/products/nourishing-balzam-dlya-ruk-balsam-pine-cedar-100111#background-video-hero"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
 import Shot from '../../../../components/Shot.astro'
-import desktop from '../../../../assets/aura/background-video-hero/desktop.png'
+import desktop from '../../../../assets/aura/background-video-hero/desktop-frame.png'
 import phone from '../../../../assets/aura/background-video-hero/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -24,10 +25,14 @@ import phone from '../../../../assets/aura/background-video-hero/phone-frame.png
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Видеобаннер с заголовком» шаблона «Аура» на компьютере: подпись и заголовок по центру поверх фонового видео" />
-  <figcaption>Видео заполняет всю секцию, по центру поверх него стоят подпись «Создано в гармонии с природой» и заголовок «100% натуральные ингредиенты». Цвет надписей определяет настройка «Цвет текста поверх видео».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Видеобаннер с заголовком» шаблона «Аура» на компьютере: подпись и заголовок по центру поверх фонового видео"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Видео заполняет всю секцию, по центру поверх него стоят подпись «Создано в гармонии с природой» и заголовок «100% натуральные ингредиенты». Цвет надписей определяет настройка «Цвет текста поверх видео». В видео лес на фоне сменяется морским берегом, а подпись и заголовок остаются на месте.
+</Shot>
 
 <Shot
   phone

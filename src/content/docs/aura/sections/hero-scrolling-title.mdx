@@ -1,15 +1,16 @@
 ---
 title: "Баннер с бегущим заголовком"
 description: "Секция нужна, чтобы представить магазин крупным фоновым изображением, поверх которого бежит строка текста."
-linkImage: ../../../../assets/aura/hero-scrolling-title/desktop.png
+linkImage: ../../../../assets/aura/hero-scrolling-title/desktop-frame.png
 linkImageAlt: "Секция «Баннер с бегущим заголовком» шаблона «Аура» на компьютере"
+linkVideo: aura/hero-scrolling-title-desktop
+linkVideoAlt: "Секция «Баннер с бегущим заголовком» шаблона «Аура» на компьютере: строка «Выбор тысяч покупательниц» движется справа налево поверх фотографии"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#hero-scrolling-title"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
 import Shot from '../../../../components/Shot.astro'
-import desktop from '../../../../assets/aura/hero-scrolling-title/desktop.png'
+import desktop from '../../../../assets/aura/hero-scrolling-title/desktop-frame.png'
 import phone from '../../../../assets/aura/hero-scrolling-title/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -24,10 +25,14 @@ import phone from '../../../../assets/aura/hero-scrolling-title/phone-frame.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Баннер с бегущим заголовком» шаблона «Аура» на компьютере: фоновое изображение на всю секцию, по центру бегущая строка, под ней кнопка" />
-  <figcaption>Изображение занимает всю секцию. По центру идёт строка «Выбор тысяч покупательниц», у правого края начинается её следующий повтор. Под строкой стоит кнопка с надписью «Открыть каталог» из настройки «Текст кнопки».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Баннер с бегущим заголовком» шаблона «Аура» на компьютере: фоновое изображение на всю секцию, по центру бегущая строка, под ней кнопка"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Изображение занимает всю секцию. По центру идёт строка «Выбор тысяч покупательниц»: в кадре конец одного повтора и начало следующего, между ними точка. Под строкой стоит кнопка с надписью «Открыть каталог» из настройки «Текст кнопки». В видео строка движется справа налево.
+</Shot>
 
 <Shot
   phone

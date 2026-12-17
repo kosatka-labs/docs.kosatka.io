@@ -1,15 +1,17 @@
 ---
 title: "Вопросы и ответы с дополнительным блоком"
 description: "Секция нужна для ответов на частые вопросы: например, о возврате, оплате и сроках доставки. Кроме списка вопросов, в секции есть дополнительный блок — фото или, если фото нет, подзаголовок с текстом."
-linkImage: ../../../../assets/faq-with-content/desktop.png
+linkImage: ../../../../assets/faq-with-content/desktop-frame.png
 linkImageAlt: "Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на компьютере"
+linkVideo: forma/faq-with-content-desktop
+linkVideoAlt: "Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на компьютере: покупатель нажимает на первый вопрос — ответ закрывается; после второго нажатия открывается снова"
 demoUrl: "https://forma.themes.kosatka.agency/faq-with-content"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/faq-with-content/desktop.png'
-import phone from '../../../../assets/faq-with-content/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/faq-with-content/desktop-frame.png'
+import phone from '../../../../assets/faq-with-content/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/faq-with-content/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на компьютере: заголовок и фото слева, вопросы справа" />
-  <figcaption>Заголовок «Ответы на вопросы» стоит слева в две строки, под ним фото. В настройку «Фото для компьютера (4:3, 1600 × 1200 px)» загрузили фото, поэтому «Подзаголовок слева» и «Текст слева» не показываются. Справа — вопросы, первый ответ открыт.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на компьютере: заголовок и фото слева, вопросы справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Заголовок «Ответы на вопросы» стоит слева в две строки, под ним фото. В настройку «Фото для компьютера (4:3, 1600 × 1200 px)» загрузили фото, поэтому «Подзаголовок слева» и «Текст слева» не показываются. Справа — вопросы, первый ответ открыт. В видео покупатель нажимает на первый вопрос — ответ закрывается, остальные вопросы поднимаются. После второго нажатия ответ открывается, и вопросы сдвигаются вниз.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Секция «Вопросы и ответы с дополнительным блоком» на демовитрине" poster="/media/forma/faq-with-content-poster.png" width="688" height="364" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/faq-with-content.webm" type="video/webm" />
-    <source src="/media/forma/faq-with-content.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Под первым вопросом раскрывается ответ. Остальные вопросы сдвигаются вниз, а когда ответ закрывается, возвращаются на место.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на телефоне: заголовок, фото и вопросы друг под другом" />
-  <figcaption>Та же секция на телефоне. Заголовок, фото и вопросы стоят друг под другом. В настройку «Фото для телефона (1:1, 1200 × 1200 px)» ничего не загрузили, поэтому на телефоне то же фото, что на компьютере.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на телефоне: заголовок, фото и вопросы друг под другом"
+  video="forma/faq-with-content-phone"
+  videoAlt="Секция «Вопросы и ответы с дополнительным блоком» шаблона «Форма» на телефоне: покупатель нажимает на первый вопрос — ответ закрывается; после второго нажатия открывается снова"
+>
+  Та же секция на телефоне. Заголовок, фото и вопросы стоят друг под другом. В настройку «Фото для телефона (1:1, 1200 × 1200 px)» ничего не загрузили, поэтому на телефоне то же фото, что на компьютере.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

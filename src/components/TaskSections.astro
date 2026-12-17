@@ -1,11 +1,11 @@
 ---
 // Лента секций на странице задачи продаж.
-// Название, описание и снимок берутся со страницы секции: на странице задачи их не переписывают.
+// Название, описание, снимок и видео берутся со страницы секции: на странице задачи их не переписывают.
 // Адрес в демо-магазине — якорь секции на странице этой задачи, а где такой страницы или якоря нет — адрес со страницы секции.
-import { Image } from 'astro:assets'
 import { getEntry } from 'astro:content'
 import { LinkButton } from '@astrojs/starlight/components'
 import DemoButton from './DemoButton.astro'
+import Shot from './Shot.astro'
 import { demoUrlInTask, sectionId as idOf, taskOfPage, templateOfPage } from '../data/templates.mjs'
 
 const template = templateOfPage(Astro.locals.starlightRoute.id)
@@ -17,11 +17,11 @@ const sections = await Promise.all(
   task.sections.map(async (slug) => {
     const entry = await getEntry('docs', sectionId(slug))
     if (!entry) throw new Error(`У задачи «${task.title}» нет страницы секции ${slug}`)
-    const { title, description, linkImage, linkImageAlt, demoUrl } = entry.data
+    const { title, description, linkImage, linkImageAlt, linkVideo, linkVideoAlt, demoUrl } = entry.data
     if (!description || !linkImage || !linkImageAlt || !demoUrl) {
       throw new Error(`На странице секции ${slug} нет описания, снимка для ссылок или адреса в демо-магазине`)
     }
-    return { slug, title, description, linkImage, linkImageAlt, demoUrl: demoUrlInTask(template, task, slug, demoUrl) }
+    return { slug, title, description, linkImage, linkImageAlt, linkVideo, linkVideoAlt, demoUrl: demoUrlInTask(template, task, slug, demoUrl) }
   }),
 )
 ---
@@ -31,9 +31,7 @@ const sections = await Promise.all(
     <section class="task-section" aria-labelledby={section.slug}>
       <h2 id={section.slug}>{section.title}</h2>
       <p>{section.description}</p>
-      <figure class="shot">
-        <Image src={section.linkImage} width={1600} alt={section.linkImageAlt} />
-      </figure>
+      <Shot image={section.linkImage} alt={section.linkImageAlt} video={section.linkVideo} videoAlt={section.linkVideoAlt} />
       {/* Подписи короткие, чтобы обе кнопки стояли в одну строку и на телефоне шириной 320 px.
           Название секции добавлено для экранного диктора: иначе на странице несколько одинаковых ссылок «Подробнее». */}
       <p class="task-section__links button-row">

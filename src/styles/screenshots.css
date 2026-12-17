@@ -14,3 +14,140 @@
 .shot--phone img {
   width: min(375px, 100%);
 }
+
+/* Снимок с видео: переключатель «Снимок — Видео» и кадр, в котором видео лежит поверх снимка. */
+kosatka-shot {
+  display: block;
+}
+/* Переключатель — как вкладки шаблонов в боковом меню: подложка с отступом 3 px, выбранная кнопка светлее подложки. */
+.shot__switch {
+  display: inline-flex;
+  gap: 0.125rem;
+  margin-bottom: 0.5rem;
+  padding: 0.1875rem;
+  background: var(--sl-color-gray-6);
+  border: 1px solid var(--sl-color-hairline-light);
+  border-radius: var(--kosatka-radius);
+}
+.shot__switch[hidden] {
+  display: none;
+}
+.shot__switch button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.625rem;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: var(--kosatka-radius-inner);
+  font: inherit;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--sl-color-gray-2);
+  cursor: pointer;
+}
+.shot__switch button:hover,
+.shot__switch button:focus-visible {
+  color: var(--sl-color-white);
+}
+.shot__switch button[aria-pressed='true'] {
+  background: var(--sl-color-black);
+  border-color: var(--sl-color-hairline-light);
+  color: var(--sl-color-white);
+}
+.shot__switch svg {
+  flex-shrink: 0;
+  color: var(--sl-color-gray-3);
+}
+.shot__switch button[aria-pressed='true'] svg {
+  color: var(--sl-color-text-accent);
+}
+
+.shot__frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--kosatka-radius-media);
+}
+.shot--phone .shot__frame {
+  width: min(375px, 100%);
+}
+/* Рамка и скругление — у кадра, поэтому у снимка внутри их нет. */
+.shot .shot__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+}
+/* Видео закрывает снимок целиком и проявляется, когда пошёл первый кадр: до этого виден снимок. */
+.shot__frame video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+kosatka-shot[data-live] video {
+  opacity: 1;
+}
+
+.shot__pause {
+  position: absolute;
+  inset: auto 0.625rem 0.625rem auto;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: rgb(23 23 23 / 0.72);
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  /* Кнопка не мешает смотреть: проявляется, когда указатель над кадром или фокус на ней. На экране без указателя видна всегда. */
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  backdrop-filter: blur(6px);
+}
+.shot__pause[hidden] {
+  display: none;
+}
+.shot__frame:hover .shot__pause,
+.shot__pause:focus-visible,
+kosatka-shot[data-held] .shot__pause {
+  opacity: 1;
+}
+@media (hover: none) {
+  .shot__pause {
+    opacity: 1;
+  }
+}
+.shot__play-icon,
+kosatka-shot[data-held] .shot__pause-icon {
+  display: none;
+}
+kosatka-shot[data-held] .shot__play-icon {
+  display: block;
+}
+
+/* Полоса внизу кадра: сколько видео прошло до повтора. */
+.shot__progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: rgb(23 23 23 / 0.16);
+}
+.shot__progress[hidden] {
+  display: none;
+}
+.shot__progress span {
+  display: block;
+  height: 100%;
+  background: var(--sl-color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}

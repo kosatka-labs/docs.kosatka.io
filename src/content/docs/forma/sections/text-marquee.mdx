@@ -1,15 +1,17 @@
 ---
 title: "Бегущая строка"
 description: "Секция нужна для короткого объявления, которое бежит по экрану: например, «Бесплатная доставка» или «Скидки -70%»."
-linkImage: ../../../../assets/text-marquee/desktop.png
+linkImage: ../../../../assets/text-marquee/desktop-frame.png
 linkImageAlt: "Секция «Бегущая строка» шаблона «Форма» на компьютере"
+linkVideo: forma/text-marquee-desktop
+linkVideoAlt: "Секция «Бегущая строка» шаблона «Форма» на компьютере: в трёх строках надписи «Бесплатная доставка», «Скидки -70%» и «Распродажа» движутся справа налево"
 demoUrl: "https://forma.themes.kosatka.agency/text-marquee"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/text-marquee/desktop.png'
-import phone from '../../../../assets/text-marquee/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/text-marquee/desktop-frame.png'
+import phone from '../../../../assets/text-marquee/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -23,23 +25,25 @@ import phone from '../../../../assets/text-marquee/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Бегущая строка» шаблона «Форма» на компьютере: три полосы разной высоты с текстом" />
-  <figcaption>Три варианта секции один под другим: масштаб «Компактный», «Заметный» и «Акцентный». Цвет полосы и букв задаёт палитра: у среднего варианта она светлая, у двух других — тёмная.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Бегущая строка» шаблона «Форма» на компьютере: три полосы разной высоты с текстом"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Три варианта секции один под другим: масштаб «Компактный», «Заметный» и «Акцентный». Цвет полосы и букв задаёт палитра: у среднего варианта она светлая, у двух других — тёмная. В видео все три строки движутся справа налево.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Движение трёх бегущих строк" poster="/media/forma/text-marquee-poster.png" width="688" height="278" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/text-marquee.webm" type="video/webm" />
-    <source src="/media/forma/text-marquee.mp4" type="video/mp4" />
-  </video>
-  <figcaption>В трёх строках движутся надписи «Бесплатная доставка», «Скидки -70%» и «Распродажа».</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Бегущая строка» шаблона «Форма» на телефоне: три полосы разной высоты с текстом" />
-  <figcaption>Те же три варианта на телефоне. Полосы такой же высоты, как на компьютере, а буквы немного мельче.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Бегущая строка» шаблона «Форма» на телефоне: три полосы разной высоты с текстом"
+  video="forma/text-marquee-phone"
+  videoAlt="Секция «Бегущая строка» шаблона «Форма» на телефоне: в трёх строках надписи «Бесплатная доставка», «Скидки -70%» и «Распродажа» движутся справа налево"
+>
+  Те же три варианта на телефоне. Полосы такой же высоты, как на компьютере, а буквы немного мельче. В видео все три строки движутся справа налево.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

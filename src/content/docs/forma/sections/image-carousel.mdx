@@ -1,16 +1,18 @@
 ---
 title: "Карусель изображений"
 description: "Секция нужна, чтобы показать применение товара: в ней ряд квадратных фото, который листается сам, по умолчанию раз в три секунды. У каждого фото может быть заголовок и своя ссылка."
-linkImage: ../../../../assets/image-carousel/desktop.png
+linkImage: ../../../../assets/image-carousel/desktop-frame.png
 linkImageAlt: "Секция «Карусель изображений» шаблона «Форма» на компьютере"
+linkVideo: forma/image-carousel-desktop
+linkVideoAlt: "Секция «Карусель изображений» шаблона «Форма» на компьютере: покупатель нажимает на правую стрелку — ряд фото сдвигается влево до конца; после нажатия на левую стрелку возвращается к началу"
 demoUrl: "https://forma.themes.kosatka.agency/image-carousel"
 ---
 
-import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/image-carousel/desktop.png'
-import desktopAutoplay from '../../../../assets/image-carousel/desktop-autoplay.png'
-import phone from '../../../../assets/image-carousel/phone.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/image-carousel/desktop-frame.png'
+import desktopAutoplay from '../../../../assets/image-carousel/desktop-autoplay-frame.png'
+import phone from '../../../../assets/image-carousel/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -24,28 +26,34 @@ import phone from '../../../../assets/image-carousel/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Карусель изображений» шаблона «Форма» на компьютере: заголовок со стрелками, под ним три фото в ряд" />
-  <figcaption>Задан «Заголовок» — «Карусель изображений», поэтому над рядом стоят заголовок и стрелки. Видны три карточки и часть четвёртой. «Затемнение карточки» — «Нет», и квадраты фото не выделяются на фоне секции.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Карусель изображений» шаблона «Форма» на компьютере: заголовок со стрелками, под ним три фото в ряд"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Задан «Заголовок» — «Карусель изображений», поэтому над рядом стоят заголовок и стрелки. Видны три карточки и часть четвёртой. «Затемнение карточки» — «Нет», и квадраты фото не выделяются на фоне секции. В видео покупатель нажимает на правую стрелку — ряд сдвигается влево до конца, к логотипам Marie Claire и Cosmopolitan. После нажатия на левую стрелку ряд возвращается к началу.
+</Shot>
 
-<figure class="shot">
-  <video controls playsinline preload="none" aria-label="Прокрутка карусели изображений вправо" poster="/media/forma/image-carousel-poster.png" width="688" height="338" style="display:block;width:100%;height:auto;background:#202020;border-radius:var(--kosatka-radius-media);">
-    <source src="/media/forma/image-carousel.webm" type="video/webm" />
-    <source src="/media/forma/image-carousel.mp4" type="video/mp4" />
-  </video>
-  <figcaption>После нажатия на правую стрелку ряд сдвигается влево. В конце ряда видны логотипы Marie Claire и Cosmopolitan.</figcaption>
-</figure>
+<Shot
+  image={desktopAutoplay}
+  alt="Секция «Карусель изображений» шаблона «Форма» на компьютере: под заголовком три фото в светло-серых квадратах"
+  video="forma/image-carousel-desktop-autoplay"
+  videoAlt="Секция «Карусель изображений» шаблона «Форма» на компьютере: ряд фото сам сдвигается влево до конца и возвращается к началу"
+>
+  Над рядом стоит заголовок «Карусель с прокруткой». В отличие от первого варианта, «Затемнение карточки» здесь «Лёгкое», поэтому фото видны светло-серыми квадратами. «Время показа слайда» — 3 с, а у первого варианта — 0. В видео ряд сам дважды сдвигается влево, доходит до конца и возвращается к началу.
+</Shot>
 
-<figure class="shot">
-  <Image src={desktopAutoplay} width={1600} alt="Секция «Карусель изображений» шаблона «Форма» на компьютере: под заголовком три фото в светло-серых квадратах" />
-  <figcaption>Над рядом стоит заголовок «Карусель с прокруткой». В отличие от первого варианта, «Затемнение карточки» здесь «Лёгкое», поэтому фото видны светло-серыми квадратами. «Время показа слайда» — 3 с, а у первого варианта — 0.</figcaption>
-</figure>
-
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Карусель изображений» шаблона «Форма» на телефоне: под заголовком одно фото и часть следующего" />
-  <figcaption>Первый вариант на телефоне. Заголовок стоит над рядом, видна одна карточка и часть следующей. Стрелок нет: карточки листают пальцем.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Карусель изображений» шаблона «Форма» на телефоне: под заголовком одно фото и часть следующего"
+  video="forma/image-carousel-phone"
+  videoAlt="Секция «Карусель изображений» шаблона «Форма» на телефоне: покупатель листает пальцем ко второй карточке и обратно к первой"
+>
+  Первый вариант на телефоне. Заголовок стоит над рядом, видна одна карточка и часть следующей. Стрелок нет: карточки листают пальцем. В видео покупатель листает пальцем ко второй карточке, затем обратно к первой.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

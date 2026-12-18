@@ -8,8 +8,9 @@ demoUrl: "https://aura.themes.kosatka.agency/products/nourishing-balzam-dlya-ruk
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
+import Shot from '../../../../components/Shot.astro'
 import desktop from '../../../../assets/aura/product-breadcrumbs/desktop.png'
-import phone from '../../../../assets/aura/product-breadcrumbs/phone.png'
+import phone from '../../../../assets/aura/product-breadcrumbs/phone-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -26,10 +27,16 @@ import phone from '../../../../assets/aura/product-breadcrumbs/phone.png'
   <figcaption>Путь из трёх звеньев: «Главная», «Уход за руками» и название товара. Между звеньями стоит косая черта; название товара не ссылка.</figcaption>
 </figure>
 
-<figure class="shot shot--phone">
-  <Image src={phone} width={750} alt="Секция «Хлебные крошки товара» шаблона «Аура» на телефоне: тот же путь в одну строку, название товара обрезано у правого края" />
-  <figcaption>Та же секция на телефоне. Путь стоит в одну строку, и название товара не помещается: у правого края текст плавно уходит в фон. Строка листается вбок.</figcaption>
-</figure>
+<Shot
+  phone
+  width={750}
+  image={phone}
+  alt="Секция «Хлебные крошки товара» шаблона «Аура» на телефоне: тот же путь в одну строку, название товара обрезано у правого края"
+  video="aura/product-breadcrumbs-phone"
+  videoAlt="Секция «Хлебные крошки товара» шаблона «Аура» на телефоне: свайп влево сдвигает строку, и название товара видно целиком; свайп вправо возвращает её к началу"
+>
+  Та же секция на телефоне. Путь стоит в одну строку, и название товара не помещается: у правого края текст плавно уходит в фон. Строка листается вбок. В видео свайп влево сдвигает строку, и название товара видно целиком; свайп вправо возвращает строку к началу.
+</Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>
 

@@ -1,14 +1,17 @@
 ---
 title: "Заголовок с миниатюрами"
 description: "Секция нужна для короткого сообщения покупателю: надзаголовок и крупная фраза, в которую вставлены три круглые миниатюры."
-linkImage: ../../../../assets/aura/heading-with-inline-images/desktop.png
+linkImage: ../../../../assets/aura/heading-with-inline-images/desktop-frame.png
 linkImageAlt: "Секция «Заголовок с миниатюрами» шаблона «Аура» на компьютере"
+linkVideo: aura/heading-with-inline-images-desktop
+linkVideoAlt: "Секция «Заголовок с миниатюрами» шаблона «Аура» на компьютере: курсор по очереди наводится на три миниатюры, миниатюра под курсором немного увеличивается"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#heading-with-inline-images"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/heading-with-inline-images/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/heading-with-inline-images/desktop-frame.png'
 import phone from '../../../../assets/aura/heading-with-inline-images/phone.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -23,10 +26,14 @@ import phone from '../../../../assets/aura/heading-with-inline-images/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Заголовок с миниатюрами» шаблона «Аура» на компьютере: надзаголовок по центру и фраза в три строки с тремя круглыми миниатюрами" />
-  <figcaption>Надзаголовок «Сила — в заботе о коже» стоит по центру над фразой. Фраза занимает три строки, круглые миниатюры стоят в ней после слов «эффективных», «ингредиентов» и «простых».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Заголовок с миниатюрами» шаблона «Аура» на компьютере: надзаголовок по центру и фраза в три строки с тремя круглыми миниатюрами"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Надзаголовок «Сила — в заботе о коже» стоит по центру над фразой. Фраза занимает три строки, круглые миниатюры стоят в ней после слов «эффективных», «ингредиентов» и «простых». В видео курсор по очереди наводится на три миниатюры, и миниатюра под курсором немного увеличивается.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phone} width={750} alt="Секция «Заголовок с миниатюрами» шаблона «Аура» на телефоне: надзаголовок и фраза в шесть строк с тремя круглыми миниатюрами" />

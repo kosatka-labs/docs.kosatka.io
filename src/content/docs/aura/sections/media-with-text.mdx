@@ -1,14 +1,17 @@
 ---
 title: "Сплит-баннер с медиа"
 description: "Секция нужна, чтобы представить магазин покупателю: в одной части секции стоит видео или изображение, в другой — текст."
-linkImage: ../../../../assets/aura/media-with-text/desktop.png
+linkImage: ../../../../assets/aura/media-with-text/desktop-frame.png
 linkImageAlt: "Секция «Сплит-баннер с медиа» шаблона «Аура» на компьютере"
+linkVideo: aura/media-with-text-desktop
+linkVideoAlt: "Секция «Сплит-баннер с медиа» шаблона «Аура» на компьютере: курсор наводится на ссылку «Уход за лицом», подчёркивание уходит вправо и снова появляется слева"
 demoUrl: "https://aura.themes.kosatka.agency/demo/store-intro#media-with-text"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/media-with-text/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/media-with-text/desktop-frame.png'
 import desktop_second from '../../../../assets/aura/media-with-text/desktop-second.png'
 import phone from '../../../../assets/aura/media-with-text/phone.png'
 
@@ -24,10 +27,14 @@ import phone from '../../../../assets/aura/media-with-text/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Сплит-баннер с медиа» шаблона «Аура» на компьютере: текст слева, медиа справа" />
-  <figcaption>Медиа стоит справа, текст слева: надзаголовок «Преимущества товара», заголовок, основной текст и ссылка «Уход за лицом». «Положение медиа на компьютере» — «Справа», «Вид кнопки или ссылки» — «Текстовая ссылка».</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Сплит-баннер с медиа» шаблона «Аура» на компьютере: текст слева, медиа справа"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Медиа стоит справа, текст слева: надзаголовок «Преимущества товара», заголовок, основной текст и ссылка «Уход за лицом». «Положение медиа на компьютере» — «Справа», «Вид кнопки или ссылки» — «Текстовая ссылка». В видео курсор наводится на ссылку «Уход за лицом»: подчёркивание уходит вправо и снова появляется слева.
+</Shot>
 
 <figure class="shot">
   <Image src={desktop_second} width={1600} alt="Секция «Сплит-баннер с медиа» шаблона «Аура» на компьютере: медиа слева, текст справа" />

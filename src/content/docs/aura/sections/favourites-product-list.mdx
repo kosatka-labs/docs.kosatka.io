@@ -1,14 +1,17 @@
 ---
 title: "Избранные товары"
 description: "Секция нужна, чтобы показать покупателю товары, которые он сохранил в избранное."
-linkImage: ../../../../assets/aura/favourites-product-list/desktop.png
+linkImage: ../../../../assets/aura/favourites-product-list/desktop-frame.png
 linkImageAlt: "Секция «Избранные товары» шаблона «Аура» на компьютере"
+linkVideo: aura/favourites-product-list-desktop
+linkVideoAlt: "Секция «Избранные товары» шаблона «Аура» на компьютере: курсор наводится на кнопку «Перейти в каталог», она становится чёрной, надпись на ней — белой"
 demoUrl: "https://aura.themes.kosatka.agency/profile/favourites"
 ---
 
 import { Image } from 'astro:assets'
 import DemoButton from '../../../../components/DemoButton.astro'
-import desktop from '../../../../assets/aura/favourites-product-list/desktop.png'
+import Shot from '../../../../components/Shot.astro'
+import desktop from '../../../../assets/aura/favourites-product-list/desktop-frame.png'
 import phone from '../../../../assets/aura/favourites-product-list/phone.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
@@ -21,10 +24,14 @@ import phone from '../../../../assets/aura/favourites-product-list/phone.png'
 
 ## Как выглядит
 
-<figure class="shot">
-  <Image src={desktop} width={1600} alt="Секция «Избранные товары» шаблона «Аура» на компьютере: заголовок «Избранные товары», под ним сообщение, что в избранном нет товаров, и кнопка «Перейти в каталог»" />
-  <figcaption>Страница «Избранное» у покупателя, который ещё ничего не сохранил: товаров нет, поэтому вместо сетки стоит «Текст пустого списка» — в демо-магазине «В избранном пока нет товаров. Добавляйте понравившиеся товары с помощью значка сердца.». Под ним кнопка «Перейти в каталог»: у настройки «Ссылка на каталог» выбрана ссылка.</figcaption>
-</figure>
+<Shot
+  image={desktop}
+  alt="Секция «Избранные товары» шаблона «Аура» на компьютере: заголовок «Избранные товары», под ним сообщение, что в избранном нет товаров, и кнопка «Перейти в каталог»"
+  video={frontmatter.linkVideo}
+  videoAlt={frontmatter.linkVideoAlt}
+>
+  Страница «Избранное» у покупателя, который ещё ничего не сохранил: товаров нет, поэтому вместо сетки стоит «Текст пустого списка» — в демо-магазине «В избранном пока нет товаров. Добавляйте понравившиеся товары с помощью значка сердца.». Под ним кнопка «Перейти в каталог»: у настройки «Ссылка на каталог» выбрана ссылка. В видео курсор наводится на кнопку «Перейти в каталог»: она становится чёрной, а надпись на ней — белой.
+</Shot>
 
 <figure class="shot shot--phone">
   <Image src={phone} width={750} alt="Секция «Избранные товары» шаблона «Аура» на телефоне: заголовок «Избранные товары», сообщение о пустом избранном и кнопка «Перейти в каталог»" />

@@ -12,6 +12,8 @@ import DemoButton from '../../../../components/DemoButton.astro'
 import Shot from '../../../../components/Shot.astro'
 import desktop from '../../../../assets/aura/newsletter-signup/desktop-frame.png'
 import phone from '../../../../assets/aura/newsletter-signup/phone-frame.png'
+import desktopForm from '../../../../assets/aura/newsletter-signup/desktop-form-frame.png'
+import phoneForm from '../../../../assets/aura/newsletter-signup/phone-form-frame.png'
 
 {/* Неразрывные пробелы: на телефоне предлоги «В» и «с» не остаются в конце строки, «Яндекс КИТ» и «версии 1.0.0» не рвутся. Видимый текст строки тот же. */}
 
@@ -35,6 +37,15 @@ import phone from '../../../../assets/aura/newsletter-signup/phone-frame.png'
 </Shot>
 
 <Shot
+  image={desktopForm}
+  alt="Секция «Подписка на рассылку» шаблона «Аура» на компьютере: заголовок, описание, пустое поле почты с кнопкой и флажок согласия"
+  video="aura/newsletter-signup-desktop-form"
+  videoAlt="Секция «Подписка на рассылку» шаблона «Аура» на компьютере: курсор нажимает на поле почты, рамка поля становится тёмной, в поле набирается адрес"
+>
+  Та же секция. В видео курсор нажимает на поле «Электронная почта»: рамка поля становится тёмной, и в нём по центру набирается адрес. Кнопку «Подписаться» не нажимают.
+</Shot>
+
+<Shot
   phone
   width={750}
   image={phone}
@@ -43,6 +54,17 @@ import phone from '../../../../assets/aura/newsletter-signup/phone-frame.png'
   videoAlt="Секция «Подписка на рассылку» шаблона «Аура» на телефоне: при прокрутке снизу поднимаются заголовок, затем описание и форма подписки"
 >
   Та же секция на телефоне. Заголовок и описание переносятся на две строки, поле и кнопка стоят друг под другом на всю ширину, согласие — под кнопкой. В видео при прокрутке сначала поднимается заголовок, за ним описание и форма.
+</Shot>
+
+<Shot
+  phone
+  width={750}
+  image={phoneForm}
+  alt="Секция «Подписка на рассылку» шаблона «Аура» на телефоне: заголовок в две строки, описание, пустое поле почты, кнопка и строка согласия"
+  video="aura/newsletter-signup-phone-form"
+  videoAlt="Секция «Подписка на рассылку» шаблона «Аура» на телефоне: после касания поля почты его рамка становится тёмной, в поле набирается адрес"
+>
+  Та же секция на телефоне. В видео после касания поля «Электронная почта» его рамка становится тёмной, и в поле по центру набирается адрес. Кнопку «Подписаться» не нажимают.
 </Shot>
 
 <DemoButton href={frontmatter.demoUrl}>Открыть секцию в демо-магазине</DemoButton>

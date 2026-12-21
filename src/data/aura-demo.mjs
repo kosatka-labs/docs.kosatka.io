@@ -3,7 +3,7 @@
 
 export const demoPages = [
   { title: 'Главная: Aura Essential', url: 'https://aura.themes.kosatka.agency/' },
-  { title: 'Главная: Aura Glow', url: 'https://aura.themes.kosatka.agency/glow' },
+  { title: 'Главная: Aura Glow', url: 'https://aura.themes.kosatka.agency/homepage-2' },
   { title: 'Каталог', url: 'https://aura.themes.kosatka.agency/catalog' },
   { title: 'Коллекция', url: 'https://aura.themes.kosatka.agency/collections/bestsellery' },
   {

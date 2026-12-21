@@ -3,7 +3,7 @@
 // Страница секции появляется отдельно, файлом в src/content/docs/aura/sections/: тогда строка секции в списке становится ссылкой.
 
 /** Последняя выпущенная версия шаблона «Аура». По ней сверены секции ниже. */
-export const version = '3.0.0'
+export const version = '3.0.1'
 
 export const sections = [
   { slug: 'accented-section-heading', title: 'Акцентный заголовок' },

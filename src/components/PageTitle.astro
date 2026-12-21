@@ -1,0 +1,23 @@
+---
+// Заголовок страницы. У страницы секции после названия стоит «для Яндекс КИТ»: «Бегущая лента изображений для Яндекс КИТ».
+// Название в меню, на странице «Все секции» и в задачах продаж остаётся как в схеме, без платформы.
+// Остальные страницы показывают заголовок как есть. Вид и якорь _top — как у стандартного заголовка Starlight.
+const { id, entry } = Astro.locals.starlightRoute
+const isSection = /^(forma|aura)\/sections\/[^/]+$/.test(id)
+---
+
+<h1 id="_top">
+  {entry.data.title}{isSection && ' для Яндекс\u00a0КИТ'}
+</h1>
+
+<style>
+  @layer starlight.core {
+    h1 {
+      margin-top: 1rem;
+      font-size: var(--sl-text-h1);
+      line-height: var(--sl-line-height-headings);
+      font-weight: 600;
+      color: var(--sl-color-white);
+    }
+  }
+</style>

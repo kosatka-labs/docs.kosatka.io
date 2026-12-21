@@ -62,6 +62,8 @@ export default defineConfig({
         ThemeSelect: './src/components/ThemeSelect.astro',
         // Ссылка «Перейти к содержимому»: следом за ней стоит запасная картинка счётчика Яндекс Метрики.
         SkipLink: './src/components/SkipLink.astro',
+        // Заголовок страницы: у страницы секции после названия — «для Яндекс КИТ».
+        PageTitle: './src/components/PageTitle.astro',
       },
       locales: {
         root: { label: 'Русский', lang: 'ru' },

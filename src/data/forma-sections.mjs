@@ -3,7 +3,7 @@
 // Страница секции появляется отдельно, файлом в src/content/docs/forma/sections/: тогда строка секции в списке становится ссылкой.
 
 /** Последняя выпущенная версия шаблона «Форма». По ней сверены секции ниже. */
-export const version = '1.2.0'
+export const version = '2.0.0'
 
 export const sections = [
   { slug: 'article-carousel', title: 'Карусель статей' },
@@ -17,6 +17,7 @@ export const sections = [
   { slug: 'faq-grid', title: 'Вопросы и ответы в две колонки' },
   { slug: 'faq-with-content', title: 'Вопросы и ответы с дополнительным блоком' },
   { slug: 'favourite-products-with-image', title: 'Избранные товары с изображением' },
+  { slug: 'floating-chat-links', title: 'Плавающие кнопки чатов' },
   { slug: 'footer', title: 'Подвал сайта' },
   { slug: 'icon-link-carousel', title: 'Карусель ссылок с иконками' },
   { slug: 'icon-link-grid', title: 'Сетка ссылок с иконками' },
@@ -25,7 +26,6 @@ export const sections = [
   { slug: 'image-carousel', title: 'Карусель изображений' },
   { slug: 'image-marquee', title: 'Бегущая лента изображений' },
   { slug: 'media-banner-carousel', title: 'Карусель медиабаннеров' },
-  { slug: 'multi-text-marquee', title: 'Бегущая строка с разными сообщениями' },
   { slug: 'newsletter-form-with-image', title: 'Форма подписки с изображением' },
   { slug: 'parallax-banner-with-product', title: 'Параллакс-баннер с товаром' },
   { slug: 'parallax-image-banner', title: 'Параллакс-баннер с изображением' },
